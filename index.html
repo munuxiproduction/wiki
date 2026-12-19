@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki MUNUXI Production</title>
+<meta name="claude:search" content="Wiki d'accueil pour les artistes d'un label de musique indépendant. On y cherche une réponse avec une grande barre de recherche ou on parcourt des catégories en cartes colorées et un menu déroulant : sortir un titre, royautés, déclarations, promo, réseaux sociaux. Ressemble à un centre d'aide ludique et épuré, couleurs corail et jaune sur blanc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121019);--ink:light-dark(#1a1625,#f1eef7);--soft:light-dark(#5f5a6b,#aaa4b8);--line:light-dark(#ebe8f0,#2a2635);--card:light-dark(#f6f4f9,#1c1926);--coral:light-dark(#ff5a36,#ff7a5c);--sun:light-dark(#ffd84d,#e6bd2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em}
+a{color:var(--coral);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top>div{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;margin-right:auto}
+.logo img{width:38px;height:38px;border-radius:50%;display:block}
+.logo small{font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:var(--soft)}
+.tb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.tb:hover{border-color:var(--ink)}
+.tb svg{width:18px;height:18px}
+#menuBtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:560px){.logo small,.tb .t{display:none}.tb{padding:0 13px}}
+.drop{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(20,10,40,.12);max-height:calc(100vh - 70px);overflow-y:auto}
+.drop.open{display:block}
+.drop>div{max-width:1100px;margin:0 auto;padding:16px 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:start}
+.drop details{border-radius:16px;background:var(--card);padding:4px 6px}
+.drop summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px;font-weight:600;border-radius:12px}
+.drop summary::-webkit-details-marker{display:none}
+.drop summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--soft)}
+.drop details[open] summary::after{content:"–"}
+.drop details a{display:block;padding:8px 10px 8px 46px;text-decoration:none;color:var(--ink);border-radius:10px;font-size:15px}
+.drop details a:hover,.drop details a.on{background:var(--bg)}
+.drop details a.on{font-weight:600;color:var(--coral)}
+.dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#1a1625}
+</style>
+<header class="top">
+  <div>
+    <a class="logo" href="#accueil"><img src="media/logo.png" alt="Logo MUNUXI Production" width="38" height="38">MUNUXI Production <small>· le wiki</small></a>
+    <button class="tb" id="searchBtn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="t">Rechercher</span></button>
+    <button class="tb" id="menuBtn" aria-expanded="false" aria-controls="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Tout le wiki</span></button>
+  </div>
+  <nav class="drop" id="drop" aria-label="Toutes les pages"><div id="dropIn"></div></nav>
+</header>
+
+<style>
+.home{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.hero{position:relative;margin:24px 0 36px;padding:clamp(28px,6vw,64px) clamp(20px,5vw,56px);border-radius:28px;background:var(--coral);color:#fff;z-index:3}
+.deco{position:absolute;inset:0;border-radius:28px;overflow:hidden;pointer-events:none}
+.hero h1,.hero>p{position:relative}
+.hero h1{font-size:clamp(32px,5.5vw,54px);margin:0 0 10px;max-width:16ch}
+.hero p{margin:0 0 26px;font-size:18px;max-width:42ch;opacity:.95}
+.blob{position:absolute;border-radius:50%;background:var(--sun)}
+.b1{width:220px;height:220px;right:-50px;top:-60px}
+.b2{width:90px;height:90px;right:150px;bottom:-30px;background:#1a1625;opacity:.9}
+.b3{width:28px;height:28px;right:110px;top:150px;background:#fff}
+@media(max-width:640px){.b1{width:120px;height:120px;right:-50px;top:auto;bottom:-50px}.b2,.b3{display:none}}
+.sbox{position:relative;max-width:620px;z-index:2}
+.sbox input{width:100%;font-size:17px;padding:17px 20px 17px 52px;border-radius:999px;border:0;background:#fff;color:#1a1625;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sbox input::placeholder{color:#8a8496}
+.sbox svg{position:absolute;left:19px;top:18px;width:20px;height:20px;color:#1a1625}
+.res{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 18px 40px rgba(20,10,40,.22);overflow:hidden;display:none;max-height:420px;overflow-y:auto}
+.res.open{display:block}
+.res a{display:block;padding:12px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.res a:hover,.res a.sel{background:var(--card)}
+.res b{display:block;font-size:15px}
+.res span{font-size:14px;color:var(--soft)}
+.res mark{background:var(--sun);color:#1a1625;border-radius:3px;padding:0 2px}
+.res p{margin:0;padding:16px 18px;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.chips a{background:rgba(255,255,255,.2);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.chips a:hover{background:rgba(255,255,255,.35)}
+.home h2{font-size:28px;margin:0 0 16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:44px}
+.cat{border-radius:22px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.cat header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.cat header .dot{width:40px;height:40px;border-radius:12px;font-size:17px}
+.cat h3{margin:0;font-size:20px}
+.cat header p{margin:0;font-size:14px;color:var(--soft)}
+.cat a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin:0 -10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.cat a::after{content:"→";color:var(--soft)}
+.cat a:hover{background:var(--bg)}
+.cat a:hover::after{color:var(--coral)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:s}
+.steps a{counter-increment:s;display:block;padding:20px;border-radius:20px;border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.steps a:hover{border-color:var(--coral)}
+.steps a::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1a1625;font-weight:700;margin-bottom:12px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.foot{margin-top:48px;padding:22px;border-radius:20px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:15px}
+.foot b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+</style>
+<main id="main">
+<section class="page home" id="accueil" data-t="Accueil" data-g="">
+  <div class="hero">
+    <div class="deco"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <h1>Bienvenue chez MUNUXI Production</h1>
+    <p>Tout ce qu'il faut savoir pour sortir ta musique avec nous : la promo, les royautés, l'administratif. Cherche ta question ici ou parcours les rubriques.</p>
+    <div class="sbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ex : quand suis-je payé ? pub TikTok, ISRC…" aria-label="Rechercher dans le wiki" autocomplete="off">
+      <div class="res" id="res" role="listbox"></div>
+    </div>
+    <div class="chips">
+      <a href="#royautes">Quand je suis payé</a><a href="#livraison">Sortir un titre</a><a href="#tiktok">TikTok</a><a href="#declarations">Mes impôts</a>
+    </div>
+  </div>
+
+  <div class="word"><div class="sig">H</div><div><b>Le mot d'Hélias</b><p>Salut, et bienvenue dans la famille. J'ai monté ce wiki avec tout ce que j'aurais aimé savoir quand j'ai sorti mes premiers sons. Prends le temps de le parcourir, et si un truc n'est pas clair, écris-moi direct sur Discord. On est là pour faire grandir ta musique ensemble.</p><small>Hélias, fondateur de MUNUXI Production</small></div></div>
+
+  <h2>Par où commencer</h2>
+  <div class="steps" style="margin-bottom:44px">
+    <a href="#ecosysteme"><b>Comprendre le circuit</b><span>Qui fait quoi entre toi, MUNUXI et les plateformes.</span></a>
+    <a href="#paiement"><b>Nous envoyer tes infos</b><span>Pour qu'on puisse te payer sans souci.</span></a>
+    <a href="#livraison"><b>Préparer ta sortie</b><span>Le calendrier et les fichiers à livrer.</span></a>
+    <a href="#tiktok"><b>Lancer ta promo</b><span>Régler tes profils et poster les bons contenus.</span></a>
+  </div>
+
+  <h2>Toutes les rubriques</h2>
+  <div class="cats" id="cats"></div>
+
+  <div class="perks">
+    <div class="pv"><video src="media/lyrics-exemple.mp4" poster="media/lyrics-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span>Exemple de vidéo lyrics</span></div>
+    <div class="pt">
+      <h2>Ce que tu as en signant chez nous</h2>
+      <ul>
+        <li><b>Ta musique sur toutes les plateformes</b><span>Spotify, Apple Music, Deezer, YouTube, TikTok…</span></li>
+        <li><b>Des vidéos lyrics à chaque sortie</b><span>Prêtes pour tes réseaux et tes pubs, comme celle-ci</span></li>
+        <li><b>Le pitch aux playlists éditoriales</b><span>En France et à l'étranger, 4 semaines avant ta sortie</span></li>
+        <li><b>Tes titres dans nos playlists</b><span>Un réseau qui cumule environ 3 000 sauvegardes</span></li>
+        <li><b>Un salon privé sur Discord</b><span>Un vrai suivi, et un bilan après chaque sortie</span></li>
+        <li><b>Un accompagnement personnalisé</b><span>Et ce wiki : tout ce qu'il faut savoir sur la musique pour réussir</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><b>Pas trouvé ta réponse ?</b><span>Ton salon privé sur Discord</span><span>contact@munuxiproduction.com</span></div>
+</section>
+
+<style>
+.page{display:none}.page.on{display:block}
+.doc{max-width:760px;margin:0 auto;padding:28px 20px 90px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:18px;flex-wrap:wrap}
+.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:var(--coral)}
+.crumb .dot{width:22px;height:22px;border-radius:7px;font-size:11px}
+.doc h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}
+.doc h2{font-size:24px;margin:40px 0 10px}
+.doc h3{font-size:19px;margin:28px 0 8px}
+.doc ul,.doc ol{padding-left:22px}.doc li{margin:6px 0}
+.lead{font-size:19px;color:var(--soft);margin:0 0 28px;max-width:60ch}
+.box{background:var(--card);padding:16px 20px;margin:20px 0;border-radius:16px;border-left:5px solid var(--sun)}
+.box.warn{border-left-color:var(--coral)}
+.box p{margin:0}
+.next{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next a{display:block;padding:16px 18px;border-radius:16px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.next a:hover{border-color:var(--coral)}
+.next small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.next .r{text-align:right;grid-column:2}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0 8px;text-align:center}
+.flow div{background:var(--card);padding:16px 8px;font-weight:600;border-radius:14px}
+.flow div small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:4px}
+.flow div.me{background:var(--coral);color:#fff}.flow div.me small{color:#fff;opacity:.85}
+.arrows{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--soft);margin-bottom:16px}
+.arrows div{padding:10px 14px;border:1px dashed var(--line);border-radius:12px}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.arrows{grid-template-columns:minmax(0,1fr)}}
+.tl{margin:24px 0}
+.tl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.tl b{display:inline-block;text-align:center;background:var(--sun);color:#1a1625;border-radius:999px;padding:3px 0;font-size:14px}
+.tl p{margin:0}
+.split{display:flex;height:46px;margin:16px 0 6px;font-weight:600;color:#fff;font-size:15px;border-radius:14px;overflow:hidden}
+.split div{display:flex;align-items:center;padding:0 14px}
+ul.check{list-style:none;padding:0}ul.check li{padding:6px 0 6px 32px;position:relative}ul.check li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border:2px solid var(--coral);border-radius:6px}
+.grid,.card{display:none}
+
+.note{font-size:14px;color:var(--soft);background:var(--card);display:inline-block;padding:6px 12px;border-radius:999px;margin:0 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start;margin:18px 0}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0;background:var(--bg);box-shadow:0 10px 30px rgba(30,20,60,.08);font-size:14px}
+.shots .shot{margin:0}
+.shot .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:var(--card);font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot .bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .in{padding:16px}
+.shot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.q{font-weight:600;margin:12px 0 6px;font-size:14px}.q:first-child{margin-top:0}
+.opt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0}
+.opt::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--soft);flex:none}
+.opt.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 9%,transparent);font-weight:600}
+.opt.on::before{border:5px solid var(--coral)}
+.opt small{flex-basis:100%;padding-left:24px;font-weight:400;color:var(--soft);font-size:12.5px;margin-top:-4px}
+.opt.dim{opacity:.45}
+.fld{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.fld label{font-weight:600;color:var(--soft);font-size:12.5px;flex-basis:100%}
+.fld em{font-style:normal;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags em{background:var(--card);padding:2px 10px;border-radius:999px;color:var(--ink)}
+.side{background:var(--card);border-radius:12px;padding:14px;font-size:14px;align-self:start}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sun);color:#1a1625;font-size:12px;font-weight:700;margin-right:4px;vertical-align:middle}
+.btnrow{display:flex;justify-content:flex-end;margin-top:10px}
+.b2{white-space:nowrap;background:#1877f2;color:#fff;padding:8px 16px;border-radius:999px;font-weight:600}.b2.green{background:#1db954;color:#000}
+.tog{width:38px;height:22px;border-radius:999px;background:#25f4ee;position:relative}.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.code{font-family:ui-monospace,monospace;background:var(--card);padding:2px 8px;border-radius:6px}
+.tree{display:grid;gap:6px;margin:12px 0 4px}
+.tree div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--card)}
+.tree div:nth-child(2){margin-left:24px}.tree div:nth-child(3){margin-left:48px}
+.tree span{color:var(--soft);font-size:14px}
+.phone{width:min(100%,280px);margin:0 auto;border-radius:30px;border:7px solid #1a1625;background:#fff;color:#1a1625;overflow:hidden;font-size:13px;box-shadow:0 14px 34px rgba(30,20,60,.15);position:relative}
+.phone.dark{background:#121212;color:#fff}
+.ph-top{padding:10px 14px;font-weight:600;font-size:12px;opacity:.7}
+.post .who{display:flex;align-items:center;gap:8px;padding:6px 12px}.post .who small{opacity:.6;margin-left:auto;font-size:11px}
+.av{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--coral));flex:none}
+.img{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(135deg,#3b2a5c,#ff5a36);color:#fff;font-weight:600}
+.img.tall{aspect-ratio:9/12}
+.pbtn{margin:10px 12px 14px;padding:9px;border-radius:8px;background:#0095f6;color:#fff;text-align:center;font-weight:600}
+.pbtn.alt{background:#efefef;color:#1a1625;text-align:left}.pbtn.sm{margin:0;padding:6px 12px;border-radius:999px;font-size:12px}
+.pbtn.green{background:#1db954;color:#000;border-radius:999px}
+.menu{display:grid;background:#fff;color:#1a1625;border-top:1px solid #eee}.menu span{padding:10px 14px;border-bottom:1px solid #eee}.menu .hl{color:#fe2c55;font-weight:700}
+.yt{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.ytv{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2b2140,#ff5a36)}
+.ytv .skip{position:absolute;right:0;bottom:16px;background:rgba(0,0,0,.75);color:#fff;padding:7px 12px;font-size:12px}
+.ytv .adl{position:absolute;left:10px;bottom:10px;background:#fbc02d;color:#000;padding:2px 6px;font-size:11px;border-radius:3px;font-weight:600}
+.ytv .play{position:absolute;left:50%;top:50%;width:52px;height:36px;margin:-18px 0 0 -26px;border-radius:10px;background:#f00}
+.ytv .play::after{content:"";position:absolute;left:21px;top:10px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ytc{display:flex;align-items:center;gap:10px;padding:12px;font-size:13px}.ytc small{display:block;color:var(--soft)}.ytc .pbtn{margin-left:auto}
+.mq{margin:8px 12px 18px;padding:18px 14px;border-radius:14px;background:linear-gradient(180deg,#3b2a5c,#181818);text-align:center;display:grid;gap:6px;justify-items:center}
+.mq small{opacity:.7;font-size:11px}.mq span{opacity:.7;font-size:12px}.mq u{opacity:.6;font-size:12px;text-decoration:none}
+.mq .pbtn{margin:6px 0 0;width:70%}
+.cov{width:150px;height:150px;border-radius:6px;background:linear-gradient(135deg,var(--sun),var(--coral));box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.cov.sm{width:52px;height:52px;flex:none;box-shadow:none}
+.sphome{padding:6px 12px 16px;display:grid;gap:8px}.sphome .row{height:40px;border-radius:8px;background:#242424}
+.sc{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:#2a2a2a}.sc small{display:block;opacity:.6;font-size:11px}.sc b{display:block}.sc span{font-size:12px;color:#1db954}
+.bios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:18px 0}
+.bios .phone{width:100%}
+.sp-head{padding:46px 14px 14px;background:linear-gradient(180deg,var(--c),#121212)}.sp-head b{display:block;font-size:24px;font-family:"Space Grotesk",sans-serif}.sp-head span{font-size:12px;opacity:.75}
+.about{margin:10px 12px;padding:14px;border-radius:10px;background:#242424}.about small{font-weight:700;font-size:13px}.about p{margin:8px 0 0;line-height:1.5;opacity:.9}.about .big{font-size:17px;font-weight:600}
+.tag{margin:0 12px 14px;text-align:center;background:var(--sun);color:#1a1625;font-weight:700;border-radius:999px;padding:5px}
+.pick{margin:10px 12px}.pick small{font-weight:700;display:block;margin-bottom:6px}
+.list{margin:4px 12px}.list div{display:flex;gap:10px;padding:7px 0;align-items:center}.list i{font-style:normal;opacity:.6;width:12px}
+.merch{display:flex;gap:6px}.merch span{flex:1;aspect-ratio:1;border-radius:8px;background:#2a2a2a}
+.canvas{aspect-ratio:9/11;display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,#ff5a36,#3b2a5c 60%,#121212);font-weight:700;font-size:18px}.canvas small{font-weight:400;font-size:12px;opacity:.8}
+.np{padding:12px 14px 18px}.np small{display:block;opacity:.7}.bar2{height:4px;background:#444;border-radius:4px;margin-top:10px}.bar2 i{display:block;width:35%;height:100%;background:#fff;border-radius:4px}
+
+.word{display:flex;gap:16px;align-items:flex-start;margin:0 0 44px;padding:22px;border-radius:22px;border:2px dashed var(--line)}
+.word .sig{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#1a1625;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;flex:none;transform:rotate(-8deg)}
+.word b{font-family:"Space Grotesk",sans-serif;font-size:19px}.word p{margin:6px 0 8px;max-width:70ch}.word small{color:var(--soft)}
+.edito{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:18px 0;padding:18px;border-radius:18px;background:#121212;color:#fff}
+.ed-cover{width:180px;aspect-ratio:1;border-radius:8px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(150deg,#ff5a36,#c2255c 55%,#3b2a5c);position:relative;flex:none}
+.ed-cover .sp{position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:50%;background:#1db954}
+.ed-cover b{font:700 24px/1.05 "Space Grotesk",sans-serif}.ed-cover small{opacity:.85;font-size:12px}
+.ed-info{flex:1;min-width:200px}.ed-info>small{opacity:.6;font-size:12px}.ed-info>b{display:block;font:700 26px "Space Grotesk",sans-serif}.ed-info>span{opacity:.7;font-size:13px}
+.ed-list{margin-top:10px;font-size:14px}.ed-list div{display:flex;gap:10px;padding:6px 8px;border-radius:6px}.ed-list i{font-style:normal;opacity:.6}.ed-list .me{background:#1db95433;color:#1ed760;font-weight:600}
+.pl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:18px 0;padding:16px;border-radius:18px;background:var(--card)}
+.pl img{width:170px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.pl>div{flex:1;min-width:220px}.pl p{margin:0 0 8px}
+.lbl{position:absolute;top:8px;left:8px;background:var(--sun);color:#1a1625;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.ban{position:relative;height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#ff5a36,#3b2a5c 70%,#121212)}
+.ban b{font:700 26px "Space Grotesk",sans-serif}.ban small{opacity:.75;font-size:11px}
+.mini{display:flex;gap:10px;align-items:center;margin-top:8px}.mini p{margin:0}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--sun);color:#1a1625;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none;border:2px solid var(--coral)}
+.ava.big{width:58px;height:58px}
+.ytban{position:relative;height:70px;margin:0 10px;border-radius:10px;background:linear-gradient(90deg,#3b2a5c,#ff5a36)}
+.ytme{display:flex;gap:10px;align-items:center;padding:12px}.ytme small{display:block;color:#606060;font-size:11px}
+.tabs{display:flex;gap:14px;padding:0 12px;border-bottom:1px solid #eee;font-size:12px}.tabs span{padding:6px 0}.tabs .on{border-bottom:2px solid #000;font-weight:600}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px 14px}.thumbs span{aspect-ratio:16/9;border-radius:6px;background:#e9e6ef}
+.amhead{position:relative;aspect-ratio:1;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(170deg,#ffd84d,#ff5a36 60%,#c2255c);color:#fff}
+.amhead b{font:700 26px "Space Grotesk",sans-serif}
+.list.light div{border-bottom:1px solid #eee}.list.light{margin:6px 12px 12px}
+
+.real{margin:18px 0}.real img{width:100%;max-width:520px;border-radius:18px;display:block;box-shadow:0 14px 34px rgba(20,10,60,.25)}.real figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.c1{--k:#ffd84d}.c2{--k:#9be7c4}.c3{--k:#c7b8ff}.c4{--k:#ff9f87}
+.dtree{margin:20px 0;display:grid;gap:12px}
+.dq{justify-self:center;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;text-align:center}
+.dbr{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+@media(max-width:600px){.dbr{grid-template-columns:minmax(0,1fr)}}
+.dcol{display:grid;gap:8px;align-content:start;padding:14px;border-radius:18px;border:2px dashed var(--line)}
+.dy,.dn{justify-self:start;font-weight:700;padding:3px 12px;border-radius:999px;background:#9be7c4;color:#1a1625}.dn{background:#ff9f87}
+.dbox{padding:12px 14px;border-radius:14px;background:var(--k);color:#1a1625;display:grid;gap:2px}
+.dbox small{opacity:.75}.dbox em{font-style:normal;font-weight:600;font-size:14px}
+.dhint{font-size:14px;color:var(--soft);padding:10px 12px;background:var(--card);border-radius:12px}
+.lanes{display:grid;gap:8px;margin:20px 0}
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lt{background:var(--k);color:#1a1625;font-weight:700;padding:8px 14px;border-radius:12px;min-width:150px}
+.lx{background:var(--card);padding:8px 14px;border-radius:12px;font-size:14px}.ar{color:var(--soft);font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:20px 0 6px}
+.tri{background:var(--k);color:#1a1625;border-radius:20px;padding:18px;display:grid;gap:2px;justify-items:start}
+.tri .ico{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:20px;margin-bottom:6px}
+.tri b{font-family:"Space Grotesk",sans-serif;font-size:19px}.tri small{opacity:.75}.tri span{margin-top:8px;background:#1a1625;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.cap{font-size:14px;color:var(--soft);margin-top:4px}
+.flow2{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0}
+.flow2>div{flex:1 1 130px;background:var(--card);border-radius:16px;padding:14px;display:grid;gap:2px}
+.flow2>div small{color:var(--soft);font-size:13px}.flow2>.hl{background:var(--coral);color:#fff}.flow2>.hl small{color:#fff;opacity:.85}
+.flow2>i{align-self:center;font-style:normal;font-weight:700;color:var(--soft)}
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+@media(max-width:600px){.year{grid-template-columns:1fr 1fr}}
+.year .q{border-radius:16px;padding:14px;background:var(--card);display:grid;gap:2px;border-top:6px solid var(--coral)}
+.year .q:nth-child(2){border-color:var(--sun)}.year .q:nth-child(3){border-color:#9be7c4}.year .q:nth-child(4){border-color:#c7b8ff}
+.year b{font:700 24px "Space Grotesk",sans-serif}.year small{color:var(--soft);font-size:13px}.year span{font-weight:600;font-size:14px;margin-top:6px}
+.sl{padding:10px 14px 18px;display:grid;gap:8px;justify-items:center;text-align:center}.sl .cov{width:130px;height:130px}.sl small{opacity:.6;margin-top:-6px}
+.slb{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid #eee;border-radius:10px}
+.slb span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--b);margin-right:8px}
+.slb em{font-style:normal;font-size:12px;background:#1a1625;color:#fff;padding:3px 10px;border-radius:999px}
+.side.big{font-size:15px}.side.big p{margin:4px 0 14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs>div{border-radius:18px;padding:16px 18px}.vs ul{margin:8px 0 0;padding-left:20px}
+.vs .ok{background:#d3f9e2;color:#123}.vs .no{background:#ffe0d9;color:#401}
+.vs b{font:700 20px "Space Grotesk",sans-serif}
+.tl2{display:flex;gap:8px;overflow-x:auto;margin:20px 0;padding-bottom:6px}
+.tl2 div{flex:1 0 110px;background:var(--card);border-radius:14px;padding:12px;display:grid;gap:4px;position:relative}
+.tl2 b{font-family:"Space Grotesk",sans-serif;font-size:18px}.tl2 span{font-size:13px;color:var(--soft)}
+.tl2 .hl{background:var(--coral);color:#fff}.tl2 .hl span{color:#fff}
+.ig{display:flex;align-items:center;gap:12px;padding:10px 14px}.igst{text-align:center;display:grid}.igst small{font-size:11px;opacity:.6}
+.igbio{padding:0 14px 8px;font-size:12.5px}.igbio small{display:block;opacity:.6}.igbio p{margin:4px 0}.igbio a{color:#00376b;font-weight:600}
+.hls{display:flex;gap:10px;padding:6px 14px 16px}.hls span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #ddd;font-size:10px;text-align:center}
+.ytd{padding:10px 12px 14px;font-size:13px;background:var(--card);margin:0 10px 12px;border-radius:10px}.ytd p{margin:4px 0 0;color:var(--soft)}
+.dc{display:grid;grid-template-columns:190px 1fr;border-radius:16px;overflow:hidden;margin:20px 0;font-size:14px;background:#313338;color:#dbdee1}
+@media(max-width:560px){.dc{grid-template-columns:minmax(0,1fr)}.dcs{display:none!important}}
+.dcs{background:#2b2d31;padding:12px;display:grid;gap:4px;align-content:start}.dcs b{color:#fff;margin-bottom:6px}.dcs small{font-size:11px;opacity:.6;margin-top:8px;font-weight:700}
+.dcs span{padding:5px 8px;border-radius:6px;opacity:.75}.dcs .on{background:#404249;opacity:1;color:#fff}
+.dcm{padding:14px;display:grid;gap:14px;align-content:start}.dcm>div{display:flex;gap:10px}.dcm p{margin:0}.dcm b{color:#fff}
+.dcm .ava{width:36px;height:36px;font-size:14px;border:0}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.kit span{padding:8px 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px;border:2px solid var(--line)}
+.kit span:nth-child(3n+1){background:#ffd84d;color:#1a1625;border-color:#ffd84d}
+
+.lyr{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:16px 0 22px;padding:16px;border-radius:20px;background:var(--card)}
+.lyr video{width:200px;aspect-ratio:9/19.5;border-radius:18px;background:#000;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.lyr>div{flex:1;min-width:220px}.lyr ul{padding-left:20px;margin:6px 0 0}
+.decl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0 22px}
+.dk{border-radius:20px;padding:16px;background:var(--card);border-top:8px solid var(--k);display:grid;gap:4px;align-content:start}
+.dk b{font:700 20px "Space Grotesk",sans-serif}
+.tag2{justify-self:start;font-size:12px;font-weight:700;background:var(--k);color:#1a1625;padding:3px 10px;border-radius:999px}
+.dk dl{margin:8px 0 0;display:grid;gap:2px}.dk dt{font-size:12px;font-weight:700;color:var(--soft);margin-top:8px}.dk dd{margin:0;font-size:14.5px}
+.aid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:20px 0}
+.ac{border-radius:22px;padding:20px;background:var(--k);color:#1a1625;display:grid;gap:6px;align-content:start}
+.ac small{font-weight:600;opacity:.75}.ac b{font:700 21px/1.15 "Space Grotesk",sans-serif}
+.amt{justify-self:start;background:#1a1625;color:#fff;font:700 20px "Space Grotesk",sans-serif;padding:4px 14px;border-radius:999px;margin:4px 0}
+.ac ul{padding-left:18px;margin:6px 0;font-size:14.5px}.ac a{color:#1a1625;font-weight:700}
+
+.perks{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center;margin:0 0 44px;padding:clamp(18px,3vw,30px);border-radius:28px;background:#1a1625;color:#fff}
+@media(max-width:700px){.perks{grid-template-columns:minmax(0,1fr)}.pv{max-width:220px;margin:0 auto}}
+.pv{position:relative}.pv video{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:24px;border:6px solid #2e2840;background:#000;display:block}
+.pv span{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;background:var(--sun);color:#1a1625;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.pt h2{margin:0 0 14px;color:#fff}
+.pt ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.pt li{background:#2a2438;border-radius:16px;padding:14px 16px;border-left:5px solid var(--coral)}
+.pt li:nth-child(2){border-color:var(--sun);background:#3a2f22}
+.pt li b{display:block}.pt li span{font-size:14px;opacity:.75}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0 8px}
+.vid{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:9/13;padding:12px;color:#fff;text-decoration:none;position:relative;overflow:hidden;border-radius:16px;background:#1a1625 center/cover no-repeat;transition:transform .15s;box-shadow:0 8px 20px rgba(20,10,40,.15)}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
+.vid:hover{transform:translateY(-3px)}
+.vid .pl2{position:absolute;left:50%;top:44%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.85)}
+.vid .pl2::after{content:"";position:absolute;left:21px;top:15px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vid:hover .pl2{background:var(--coral);border-color:var(--coral)}
+.vid .tk{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:8px;background:#000;display:grid;place-items:center;font:700 14px sans-serif}
+.vid .f{position:relative}
+.vid b{display:block;font-size:13.5px;overflow-wrap:anywhere}
+.vid span.s{display:block;font-size:12px;opacity:.85}
+.vid.nocov{background:linear-gradient(160deg,#3b2a5c,#ff5a36)}
+</style>
+<section class="page" id="ecosysteme" data-t="Écosystème d'un projet" data-g="Admin">
+  <h1>Écosystème d'un projet</h1>
+  <p class="lead">Ton morceau passe par trois étapes avant d'arriver sur les plateformes. L'argent fait ensuite le chemin inverse.</p>
+  <div class="flow">
+    <div class="me">Toi<small>artiste et producteur</small></div>
+    <div>MUNUXI Production<small>ton distributeur</small></div>
+    <div>Livraison<small>aux plateformes</small></div>
+    <div>Plateformes<small>Spotify, Apple, Deezer, YouTube…</small></div>
+  </div>
+  <div class="arrows">
+    <div>La musique va de gauche à droite : tu livres à MUNUXI Production, et MUNUXI Production livre ta musique à toutes les plateformes.</div>
+    <div>L'argent revient de droite à gauche. Chacun garde sa part au passage, dans l'ordre inverse.</div>
+  </div>
+  <h2>Qui fait quoi</h2>
+  <table class="stack">
+    <thead><tr><th>Acteur</th><th>Son rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Toi</td><td>Tu crées, tu enregistres, tu livres les fichiers et les infos à temps. Tu fais vivre ta sortie sur tes réseaux.</td></tr>
+      <tr><td>MUNUXI Production</td><td>On vérifie et on livre ta sortie. On pitche aux plateformes et aux playlists, on suit les chiffres, on calcule et verse tes royautés.</td></tr>
+            <tr><td>Plateformes</td><td>Elles diffusent ta musique et paient selon le nombre d'écoutes.</td></tr>
+      <tr><td>Organismes de gestion collective</td><td>SCPP ou SPPF, Adami ou Spedidam, et Sacem. Ils collectent l'argent qui ne passe pas par les plateformes : radio, télé, lieux publics, copie privée. Voir <a href="#droits">Types de droits</a>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="statut" data-t="Ton statut" data-g="Admin">
+  <h1>Ton statut</h1>
+  <p class="lead">Ton statut décide de la façon dont tu es payé et de ce que tu déclares. Dis-nous lequel est le tien dès la signature.</p>
+  <div class="dtree">
+    <div class="dq">Tu as déjà une structure pour ta musique ?</div>
+    <div class="dbr">
+      <div class="dcol"><span class="dy">Oui</span>
+        <div class="dbox c1"><b>Société</b><small>SAS, SASU, SARL…</small><em>Ta société facture</em></div>
+        <div class="dbox c2"><b>Association</b><small>si son objet couvre la musique</small><em>L'asso facture</em></div>
+        <div class="dbox c3"><b>Micro-entreprise</b><small>avec ton SIRET</small><em>Tu factures toi-même</em></div></div>
+      <div class="dcol"><span class="dn">Non</span>
+        <div class="dbox c4"><b>Particulier</b><small>tu touches tes royautés en ton nom</small><em>Relevé + virement</em></div>
+        <div class="dhint">Tes revenus montent ? Passe en micro-entreprise, c'est gratuit et ça se fait en ligne en 10 minutes.</div></div>
+    </div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Statut</th><th>Comment tu es payé</th><th>TVA</th><th>Pour qui</th></tr></thead>
+    <tbody>
+      <tr><td>Société (SAS, SASU, SARL…)</td><td>Ta société facture MUNUXI Production, ou reçoit une autofacture</td><td>20 %, ou franchise en base</td><td>Label perso, gros volumes</td></tr>
+      <tr><td>Association</td><td>L'asso facture, si son objet couvre l'activité musicale</td><td>Selon la situation de l'asso</td><td>Collectifs, projets subventionnés</td></tr>
+      <tr><td>Micro-entrepreneur</td><td>Facture ou autofacture avec ton SIRET</td><td>Souvent franchise en base</td><td>Artiste solo qui veut une structure simple</td></tr>
+      <tr><td>Particulier sans structure</td><td>Relevé puis virement, sans fiche de paie</td><td>Non</td><td>Petits montants, début de projet</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><p>En distribution, MUNUXI Production n'est pas ton employeur. Tu ne reçois pas de fiche de paie et aucune cotisation n'est prélevée à ta place. Si tes revenus montent, une micro-entreprise ou une société devient plus simple à gérer.</p></div>
+</section>
+
+<section class="page" id="royautes" data-t="Royautés" data-g="Admin">
+  <h1>Royautés</h1>
+  <p class="lead">Tu reçois un relevé chaque trimestre, environ 45 jours après la fin du trimestre. Ta part se calcule sur les recettes nettes, c'est-à-dire ce que MUNUXI Production reçoit vraiment des plateformes, après leurs frais et les frais techniques de distributeur, hors TVA.</p>
+  <div class="year">
+    <div class="q"><b>T1</b><small>jan · fév · mars</small><span>relevé mi-mai</span></div>
+    <div class="q"><b>T2</b><small>avr · mai · juin</small><span>relevé mi-août</span></div>
+    <div class="q"><b>T3</b><small>juil · août · sept</small><span>relevé mi-nov.</span></div>
+    <div class="q"><b>T4</b><small>oct · nov · déc</small><span>relevé mi-févr.</span></div>
+  </div>
+  <h2>Comment ta part est calculée</h2>
+  <p>Exemple en distribution, avec le partage standard de 80 % pour toi et 20 % pour MUNUXI Production. Ton pourcentage exact est celui de ton contrat.</p>
+  <div class="split" role="img" aria-label="80 % pour l'artiste, 20 % pour MUNUXI Production">
+    <div style="width:80%;background:var(--slate)">80 % pour toi</div>
+    <div style="width:20%;background:var(--red)">20 %</div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Étape</th><th>Montant</th></tr></thead>
+    <tbody>
+      <tr><td>Recettes nettes reçues par MUNUXI Production après les frais des plateformes et frais techniques</td><td>1 000 €</td></tr>
+      <tr><td>Ta part (80 %)</td><td>800 €</td></tr>
+      <tr><td>Part MUNUXI Production (20 %)</td><td>200 €</td></tr>
+    </tbody>
+  </table>
+  <h2>Le calendrier des relevés</h2>
+  <p>Les plateformes envoient leurs rapports avec un à deux mois de retard. Un stream de janvier apparaît donc dans les chiffres fin février ou en mars.</p>
+  <table class="stack">
+    <thead><tr><th>Trimestre</th><th>Mois couverts</th><th>Relevé envoyé vers</th></tr></thead>
+    <tbody>
+      <tr><td>T1</td><td>janvier à mars</td><td>mi-mai</td></tr>
+      <tr><td>T2</td><td>avril à juin</td><td>mi-août</td></tr>
+      <tr><td>T3</td><td>juillet à septembre</td><td>mi-novembre</td></tr>
+      <tr><td>T4</td><td>octobre à décembre</td><td>mi-février</td></tr>
+    </tbody>
+  </table>
+  <h2>Ce que contient ton relevé</h2>
+  <ul>
+    <li><b>Solde d'ouverture</b> : ce qui restait du trimestre précédent.</li>
+    <li><b>Revenus du trimestre</b> : le détail par titre, plateforme et pays.</li>
+    <li><b>Ta part</b>, moins les avances récupérées s'il y en a.</li>
+    <li><b>Solde de clôture</b> : ce qui va t'être versé.</li>
+  </ul>
+  <div class="box"><p><b>Seuil de paiement : 50 €.</b> En dessous, rien n'est perdu : le solde est reporté au trimestre suivant.</p></div>
+  <div class="box warn"><p><b>Avances.</b> Si MUNUXI Production t'a versé une avance, elle se rembourse uniquement sur ta part de royautés. Tu ne la rembourses jamais de ta poche.</p></div>
+</section>
+
+<section class="page" id="paiement" data-t="Paiement" data-g="Admin">
+  <h1>Paiement</h1>
+  <p class="lead">Tu es payé dans les 30 jours qui suivent ton relevé. Il nous faut tes infos une seule fois, à la signature.</p>
+  <div class="flow2">
+    <div><b>Plateformes</b><small>Spotify, Apple, Deezer…</small></div><i>→</i>
+    <div><b>MUNUXI Production</b><small>reçoit et calcule ta part</small></div><i>→</i>
+    <div><b>Ton relevé</b><small>chaque trimestre</small></div><i>→</i>
+    <div class="hl"><b>Ton virement</b><small>sous 30 jours</small></div>
+  </div>
+  <h2>Deux façons d'être payé</h2>
+  <table class="stack">
+    <thead><tr><th>Méthode</th><th>Comment ça marche</th><th>Quand on l'utilise</th></tr></thead>
+    <tbody>
+      <tr><td>Versement automatique</td><td>Ta part t'est reversée directement chaque trimestre, sans que tu aies rien à faire.</td><td>Distribution simple, sans avance</td></tr>
+      <tr><td>Virement MUNUXI Production</td><td>MUNUXI Production reçoit tout, calcule ta part et te fait un virement.</td><td>Licence, ou distribution avec une avance à récupérer</td></tr>
+    </tbody>
+  </table>
+  <h2>L'autofacturation</h2>
+  <p>Pour t'éviter de faire une facture chaque trimestre, MUNUXI Production peut l'établir en ton nom : c'est une autofacture. Ton contrat doit contenir une clause qui l'autorise. Tu as 30 jours pour la contester si un montant est faux.</p>
+  <p>Si tu as une société ou une micro-entreprise, range l'autofacture dans ta compta comme une facture normale.</p>
+  <h2>Les infos à nous envoyer</h2>
+  <ul class="check">
+    <li>Prénom, nom et nom d'artiste</li>
+    <li>Adresse postale</li>
+    <li>IBAN (RIB) au nom de la personne ou de la structure payée</li>
+    <li>Ton statut : société, association, micro-entreprise ou particulier</li>
+    <li>SIRET et numéro de TVA, si tu en as</li>
+    <li>Pour un particulier : date et lieu de naissance, nationalité, numéro de sécurité sociale</li>
+  </ul>
+  <div class="box"><p>Envoie ces infos par mail à contact@munuxiproduction.com, jamais dans un salon Discord. Elles servent seulement à te payer et à la comptabilité, et ne sont partagées avec personne d'autre.</p></div>
+</section>
+
+<section class="page" id="declarations" data-t="Déclarations impôts et Urssaf" data-g="Admin">
+  <h1>Déclarations impôts et Urssaf</h1>
+  <p class="lead">Ce que MUNUXI Production te verse, c'est un revenu que tu déclares toi-même. La façon de le déclarer dépend de ton statut.</p>
+  <p class="cap">Trouve ta case, et suis juste sa colonne.</p>
+  <div class="decl">
+    <div class="dk c4"><span class="tag2">Je n'ai pas de structure</span><b>Particulier</b>
+      <dl><dt>Quand ?</dt><dd>1 fois par an, au printemps</dd><dt>Où ?</dt><dd>Ta déclaration de revenus sur impots.gouv.fr</dd><dt>Quoi ?</dt><dd>Tu reportes tes royautés dans la déclaration complémentaire 2042 C Pro</dd><dt>Urssaf ?</dt><dd>Rien à faire</dd></dl></div>
+    <div class="dk c3"><span class="tag2">J'ai un SIRET à mon nom</span><b>Micro-entrepreneur</b>
+      <dl><dt>Quand ?</dt><dd>Chaque mois ou chaque trimestre (au choix)</dd><dt>Où ?</dt><dd>autoentrepreneur.urssaf.fr</dd><dt>Quoi ?</dt><dd>Le montant encaissé sur la période. Puis tu le reportes 1 fois par an aux impôts.</dd><dt>Urssaf ?</dt><dd>Oui, c'est là que tu paies tes cotisations</dd></dl></div>
+    <div class="dk c1"><span class="tag2">J'ai une société ou une asso</span><b>Société / Association</b>
+      <dl><dt>Quand ?</dt><dd>Selon le calendrier de ta structure</dd><dt>Où ?</dt><dd>Dans la comptabilité de la structure</dd><dt>Quoi ?</dt><dd>Les sommes entrent dans le chiffre d'affaires ou les recettes</dd><dt>Qui ?</dt><dd>Ton comptable s'en occupe</dd></dl></div>
+  </div>
+  <div class="box warn"><p>La bonne case dépend de ta situation exacte. Au premier euro sérieux, fais valider ton cas par un comptable, ou pose la question à ton centre des impôts.</p></div>
+  <h3>Liens utiles</h3>
+  <ul>
+    <li><a href="https://www.impots.gouv.fr">impots.gouv.fr</a> : ta déclaration de revenus</li>
+    <li><a href="https://www.autoentrepreneur.urssaf.fr">autoentrepreneur.urssaf.fr</a> : déclarations des micro-entrepreneurs</li>
+    <li><a href="https://entreprendre.service-public.fr">entreprendre.service-public.fr</a> : fiches officielles sur les statuts</li>
+  </ul>
+</section>
+
+<section class="page" id="droits" data-t="Types de droits" data-g="Admin">
+  <h1>Types de droits</h1>
+  <p class="lead">Un même morceau génère trois sortes de droits. Chacune est collectée par un organisme différent, et tu dois t'inscrire toi-même là où c'est ton rôle.</p>
+  <div class="trio">
+    <div class="tri c1"><div class="ico">◉</div><b>Le master</b><small>l'enregistrement</small><span>SCPP ou SPPF</span></div>
+    <div class="tri c2"><div class="ico">♪</div><b>Ta voix, ton jeu</b><small>tu es interprète</small><span>Adami / Spedidam</span></div>
+    <div class="tri c3"><div class="ico">✎</div><b>Le texte, la compo</b><small>tu es auteur ou compositeur</small><span>Sacem</span></div>
+  </div>
+  <p class="cap">Un même titre = trois droits différents, trois inscriptions différentes.</p>
+  <table class="stack">
+    <thead><tr><th>Ton rôle</th><th>Ce que tu touches</th><th>Organisme</th></tr></thead>
+    <tbody>
+      <tr><td>Producteur, propriétaire du master</td><td>Streams et ventes (via MUNUXI Production), plus la rémunération équitable et la copie privée</td><td>SCPP ou SPPF</td></tr>
+      <tr><td>Artiste-interprète, ta voix ou ton jeu</td><td>Diffusion radio, télé, lieux publics, copie privée</td><td>Adami, ou Spedidam pour les musiciens</td></tr>
+      <tr><td>Auteur ou compositeur</td><td>Droits d'auteur sur chaque diffusion et chaque stream</td><td>Sacem</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><p>En distribution, ces droits restent à toi et ne passent pas par MUNUXI Production. Déclare chaque sortie à tes organismes. Le fichier de ventes de ton relevé sert pour tes déclarations SCPP ou SPPF.</p></div>
+  <h3>Liens</h3>
+  <ul>
+    <li><a href="https://www.scpp.fr">scpp.fr</a></li>
+    <li><a href="https://www.sppf.com">sppf.com</a></li>
+    <li><a href="https://www.adami.fr">adami.fr</a></li>
+    <li><a href="https://www.spedidam.fr">spedidam.fr</a></li>
+    <li><a href="https://www.sacem.fr">sacem.fr</a></li>
+  </ul>
+</section>
+
+<section class="page" id="aides" data-t="Aides et subventions" data-g="Argent et admin">
+  <h1>Aides et subventions</h1>
+  <p class="lead">Des organismes donnent de l'argent aux artistes pour enregistrer et faire la promo de leurs projets. Bien monté, un dossier peut payer une grosse partie de ta campagne.</p>
+  <div class="aid">
+    <div class="ac c3"><small>Sacem · pour les auteurs-compositeurs</small><b>Aide à l'autoproduction</b><span class="amt">5 000 €</span>
+      <ul><li>Pour un projet autoproduit d'au moins 5 titres, déjà finalisé, en musiques actuelles (pop, rap, électro, chanson…).</li><li>Tu dois être l'auteur-compositeur principal des titres, et membre de la Sacem.</li><li>Dossier : formulaire, bio d'une page, note d'intention, et une lettre de recommandation d'un pro (éditeur, manager, salle, dispositif d'accompagnement).</li><li>Une demande par an. En 2026, les dépôts étaient ouverts du 2 février au 30 octobre.</li></ul>
+      <a href="https://aide-aux-projets.sacem.fr/nos-programmes-aide/connexion/autoproduction-dun-projet-musical">Déposer sur le site de la Sacem →</a></div>
+    <div class="ac c2"><small>Adami · pour les artistes-interprètes</small><b>Aide à la promotion d'un enregistrement</b><span class="amt">jusqu'à 8 000 €</span>
+      <ul><li>Prend en charge jusqu'à 80 % de tes dépenses de promo : attaché·e de presse, pubs, achat d'espace, marketing, photos presse, teasers.</li><li>Ne couvre pas : clip, artwork, merch, tournée, achat de streams.</li><li>Il faut être associé de l'Adami, produire tes enregistrements via ta propre structure (société ou association) existant depuis au moins 6 mois, et sortir un projet d'au moins 5 titres ou 20 minutes.</li><li>À demander avant la sortie. Dépenses prises en compte de 6 mois avant à 6 mois après la sortie.</li></ul>
+      <a href="https://www.adami.fr/que-fait-ladami-pour-moi/cherche-financement-projet-artistique/">Voir les aides de l'Adami →</a></div>
+  </div>
+  <h2>Les étapes</h2>
+  <div class="flow2"><div><b>Ton projet</b><small>EP ou album, 5 titres minimum</small></div><i>→</i><div><b>Tu vérifies</b><small>les conditions de l'aide</small></div><i>→</i><div><b>Le dossier</b><small>budget, plan promo, calendrier</small></div><i>→</i><div class="hl"><b>L'argent</b><small>pour ta pub et ta promo</small></div></div>
+  <div class="box"><p>Ces aides se demandent avant la sortie : si tu prépares un EP ou un album, regarde-les tôt. Préviens-nous si tu déposes un dossier, pour qu'on cale le calendrier de sortie et qu'on vérifie ensemble que notre contrat de distribution colle aux conditions de l'organisme.</p></div>
+  <div class="box warn"><p>Les montants et conditions changent chaque année. Vérifie toujours le règlement à jour sur le site de la Sacem ou de l'Adami avant de déposer.</p></div>
+</section>
+
+<section class="page" id="livraison" data-t="Sortir un titre" data-g="Livraison">
+  <h1>Sortir un titre</h1>
+  <p class="lead">Une sortie se prépare six semaines à l'avance. Sans ce délai, on ne peut pas pitcher ton titre aux playlists.</p>
+  <h2>Le calendrier d'une sortie</h2>
+  <div class="tl">
+    <div><b>J-42</b><p><strong>Tu livres tout à MUNUXI Production</strong> : audio, pochette, métadonnées, crédits. C'est la date limite.</p></div>
+    <div><b>J-35</b><p><strong>On vérifie et on livre ta sortie aux plateformes.</strong> On te renvoie les codes ISRC et UPC, et le lien de pré-sauvegarde.</p></div>
+    <div><b>J-28</b><p><strong>Pitch</strong> aux plateformes et aux playlists. Tu nous envoies ton plan de promo.</p></div>
+    <div><b>J-7</b><p><strong>Dernier délai</strong> pour pitcher via Spotify for Artists. Le teasing commence sur tes réseaux.</p></div>
+    <div><b>J0</b><p><strong>Sortie.</strong> Partage les liens, remercie les playlists, poste du contenu.</p></div>
+    <div><b>J+30</b><p><strong>Premier bilan</strong> dans ton salon Discord : chiffres, playlists, et suite du plan.</p></div>
+  </div>
+  <h2>Ce que tu dois livrer</h2>
+  <table class="stack">
+    <thead><tr><th>Élément</th><th>Format attendu</th></tr></thead>
+    <tbody>
+      <tr><td>Audio</td><td>WAV 16 ou 24 bits, 44,1 kHz minimum, sans silence au début ni à la fin</td></tr>
+      <tr><td>Pochette</td><td>JPG ou PNG carré, 3000 × 3000 px, RVB, sans logo de plateforme, ni prix, ni URL</td></tr>
+      <tr><td>Titre et version</td><td>Écrits exactement comme sur la pochette (feat., remix, version acoustique…)</td></tr>
+      <tr><td>Crédits</td><td>Interprètes, auteurs, compositeurs, producteurs, avec leurs noms légaux</td></tr>
+      <tr><td>Paroles</td><td>Le texte, et la mention « explicite » si besoin</td></tr>
+      <tr><td>Partage des droits</td><td>Qui a combien sur le master et sur la composition</td></tr>
+      <tr><td>Nom de label</td><td>Le nom que tu veux voir affiché (par exemple ton propre label)</td></tr>
+    </tbody>
+  </table>
+  <h2>ISRC et UPC</h2>
+  <p>L'ISRC est le code unique d'un titre, et l'UPC celui d'une sortie (single, EP, album). Si un titre est déjà sorti ailleurs, donne-nous ses codes d'origine : on les garde, et tes compteurs de streams restent intacts.</p>
+  <h2>Intelligence artificielle</h2>
+  <div class="box warn"><p>Si de l'IA a servi à créer ta musique, ta voix ou ta pochette, dis-le à la livraison. Le clonage de la voix d'un autre artiste et les outils sans licence sont interdits. Une sortie non déclarée peut être retirée par les plateformes.</p></div>
+  <h2>Faux streams</h2>
+  <div class="box warn"><p>N'achète jamais de streams, de bots ou de « playlists garanties ». Les plateformes détectent ces pratiques : elles retirent les titres et peuvent fermer tout le compte du label, ce qui touche aussi les autres artistes.</p></div>
+</section>
+
+<section class="page" id="marketing" data-t="Marketing et playlists" data-g="Marketing">
+  <h1>Marketing et playlists</h1>
+  <p class="lead">Le pitch ouvre des portes, mais c'est ton public qui fait tenir un titre. On travaille les deux ensemble.</p>
+  <h2>Ce que fait MUNUXI Production</h2>
+  <ul>
+    <li>Pitch de ta sortie aux équipes éditoriales des plateformes, en France et à l'étranger, et via Spotify for Artists</li>
+    <li>Proposition de tes titres aux playlists indépendantes qu'on gère et qu'on connaît</li>
+    <li>Suivi des chiffres, et bilan après la sortie</li>
+    <li>Monétisation de ta musique sur YouTube, TikTok et Instagram</li>
+    <li>Quelques vidéos lyrics verticales à chaque sortie, pour tes réseaux et tes pubs (voir <a href="#pub-meta">Pub Instagram et Facebook</a>)</li>
+  </ul>
+  <h2>Le pitch aux playlists éditoriales</h2>
+  <p>Les playlists éditoriales sont faites par les équipes des plateformes (Spotify, Deezer, Apple Music). On leur présente chaque sortie environ 4 semaines avant : ton univers, ton public, ton plan promo, et pourquoi le titre a sa place chez elles. Plus tu nous donnes d'infos tôt, plus le pitch est fort.</p>
+  <figure class="real"><img src="covers/nagia-edito.jpg" alt="NAGIA dans les playlists éditoriales New Music Daily et une autre playlist Apple Music, Découvertes de Deezer et une playlist Qobuz"><figcaption><b>Exemple réel : NAGIA</b>, artiste du label, entrée dans des playlists éditoriales sur Apple Music (dont New Music Daily), Deezer (Découvertes) et Qobuz.</figcaption></figure>
+  <h2>Les playlists MUNUXI Production</h2>
+  <div class="pl">
+    <img src="covers/playlist-munuxi.jpg" alt="Playlist Emotional French Pop, pour un moment tranquille, par MUNUXI Production">
+    <div><p><b>À chaque sortie, ton titre est ajouté aux playlists que possède MUNUXI Production</b>, choisies selon ton style. Par exemple « Emotional French Pop – pour un moment tranquille ». Notre réseau de playlists cumule environ 3 000 sauvegardes.</p><p>Partage-les à ton public : plus elles tournent, plus elles font découvrir tous les artistes du label.</p></div>
+  </div>
+  <h2>Ce que tu fais, toi</h2>
+  <ul>
+    <li>Réclamer tes profils Spotify for Artists, Apple Music for Artists, Deezer for Creators et la chaîne officielle d'artiste YouTube</li>
+    <li>Poster régulièrement avant et après la sortie : extraits, coulisses, vidéos verticales</li>
+    <li>Partager le lien de pré-sauvegarde dès qu'on te l'envoie</li>
+    <li>Nous transmettre ton plan de promo à J-28 : clip, presse, dates de concert, collaborations</li>
+  </ul>
+  <h2>Spotify Discovery Mode</h2>
+  <p>Ce programme met en avant un titre dans la radio et la lecture automatique de Spotify. En échange, Spotify garde une commission de 30 % sur les écoutes faites dans ces contextes uniquement. Le reste de tes streams ne change pas.</p>
+  <div class="box"><p>On ne l'active jamais sans ton accord écrit, et tu peux le retirer à tout moment par mail.</p></div>
+  <h2>Publicité payante</h2>
+  <p>Les campagnes payantes (Meta, TikTok, YouTube, Spotify Marquee) ne sont lancées qu'avec ton accord écrit sur le budget. On te dit avant combien ça coûte et ce qu'on vise.</p>
+</section>
+
+<section class="page" id="pub-meta" data-t="Pub Instagram et Facebook" data-g="Marketing">
+  <h1>Pub Instagram et Facebook</h1>
+  <p class="lead">Avec Meta, une seule pub tourne sur Instagram et Facebook. Voilà exactement comment on la monte, écran par écran.</p>
+
+  <h2>Étape 1 · Prépare ton compte (une seule fois)</h2>
+  <ol>
+    <li>Va sur <a href="https://business.facebook.com/overview">business.facebook.com</a> et crée un portefeuille Business à ton nom d'artiste.</li>
+    <li>Dans <b>Paramètres</b>, ajoute ta page Facebook et connecte ton compte Instagram (il doit être en compte professionnel ou créateur).</li>
+    <li>Crée un <b>compte publicitaire</b> : pays France, devise EUR, fuseau Paris.</li>
+    <li>Ajoute un moyen de paiement (carte bancaire).</li>
+    <li>Dans <b>Personnes</b>, ajoute MUNUXI Production en administrateur : on pourra t'aider ou lancer la campagne avec toi.</li>
+  </ol>
+
+  <h2>Étape 2 · Crée ta campagne dans le gestionnaire de publicités</h2>
+  <div class="box warn"><p><b>N'utilise pas le bouton « Booster » sur Instagram.</b> Tu ne contrôles presque rien (ciblage, placements, visuels) et tu paies plus cher pour moins de résultats. Passe toujours par le <a href="https://business.facebook.com/adsmanager/">gestionnaire de publicités</a>.</p></div>
+  <p>Une pub Meta a toujours trois niveaux :</p>
+  <div class="tree"><div><b>Campagne</b><span>Ton objectif</span></div><div><b>Ensemble de publicités</b><span>Qui voit la pub, où, combien tu paies</span></div><div><b>Publicité</b><span>La vidéo, le texte, le bouton</span></div></div>
+
+  <h3>2.1 · Choisis l'objectif de la campagne</h3>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Gestionnaire de publicités · Nouvelle campagne</span></div><div class="in cols">
+    <div><div class="opt">Notoriété <small>montrer ton clip au plus de monde possible</small></div>
+    <div class="opt on">Trafic <small>envoyer vers ton multi-lien Spotify, Deezer…</small></div>
+    <div class="opt">Interactions <small>vues de vidéo, abonnés, commentaires</small></div>
+    <div class="opt dim">Prospects</div><div class="opt dim">Ventes</div></div>
+    <div class="side"><span class="pin">1</span> Pour une sortie, choisis <b>Trafic</b> vers ton multi-lien. Pour faire connaître un clip, choisis <b>Notoriété</b> ou <b>Interactions</b>.</div>
+  </div></div>
+
+  <h3>2.2 · Règle l'ensemble de publicités</h3>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Ensemble de publicités</span></div><div class="in">
+    <div class="fld"><label>Budget</label><span>Budget quotidien · 10,00 €</span></div>
+    <div class="fld"><label>Calendrier</label><span>Début : jour de la sortie · Fin : +7 jours</span></div>
+    <div class="fld"><label>Lieux</label><span>France <em>+ Belgique, Suisse si ton public y est</em></span></div>
+    <div class="fld"><label>Âge</label><span>18 - 34</span></div>
+    <div class="fld"><label>Ciblage détaillé</label><span class="tags"><em>Rap français</em><em>Artiste proche 1</em><em>Artiste proche 2</em><em>Spotify</em></span></div>
+    <div class="fld"><label>Placements</label><span>Manuels · ✔ Reels Instagram ✔ Stories Instagram ✔ Fil Instagram</span></div>
+  </div></div>
+  <ul>
+    <li><b>Placements</b> : pour la musique, garde les formats verticaux (Reels et Stories). Décoche Audience Network et Messenger.</li>
+    <li><b>Ciblage</b> : mets 3 à 6 intérêts proches de ton univers (genres, artistes comparables). Trop précis, la pub coûte cher. Trop large, elle touche n'importe qui.</li>
+  </ul>
+
+  <h3>2.3 · Crée la publicité</h3>
+  <div class="shots">
+    <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Publicité</span></div><div class="in">
+      <div class="fld"><label>Identité</label><span>Page Facebook + compte Instagram</span></div>
+      <div class="fld"><label>Format</label><span>Image ou vidéo unique · vidéo 9:16</span></div>
+      <div class="fld"><label>Texte principal</label><span>« Mon nouveau son est dispo, dis-moi ce que t'en penses »</span></div>
+      <div class="fld"><label>Appel à l'action</label><span>Écouter maintenant</span></div>
+      <div class="fld"><label>URL</label><span>ton multi-lien</span></div>
+    </div></div>
+    <div class="phone"><div class="ph-top">Instagram</div>
+      <div class="post"><div class="who"><span class="av"></span><b>ton.nom.artiste</b><small>Sponsorisé</small></div><div class="img tall"><span>Ta vidéo 9:16</span></div>
+      <div class="pbtn alt">Écouter maintenant ›</div></div></div>
+  </div>
+  <h3>Tes vidéos lyrics, prêtes à tester</h3>
+  <div class="lyr">
+    <video src="media/lyrics-exemple.mp4" poster="media/lyrics-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+    <div><p><b>Inclus avec la distribution MUNUXI Production</b> (on en parle aussi sur la page d'accueil) <b>:</b> à chaque sortie, on te fait et on t'envoie quelques petites vidéos lyrics verticales dans ce format.</p>
+    <ul><li>Poste-les sur Instagram, TikTok et YouTube Shorts.</li><li>Utilise-les comme visuels pour tes pubs Meta : lance-en 2 ou 3 dans le même ensemble de publicités et garde celle qui marche le mieux.</li><li>Format 9:16, prêt pour les Reels et les Stories.</li></ul></div>
+  </div>
+  <p>Clique sur <b>Publier</b>. Meta vérifie la pub, en général en quelques heures (parfois jusqu'à 24 h).</p>
+
+  <h2>Étape 3 · Lis les résultats</h2>
+  <table class="stack">
+    <thead><tr><th>Indicateur</th><th>Ce qu'il te dit</th></tr></thead>
+    <tbody>
+      <tr><td>Couverture</td><td>Combien de personnes différentes ont vu la pub</td></tr>
+      <tr><td>CPM</td><td>Le prix pour 1 000 affichages</td></tr>
+      <tr><td>Clics sur le lien et CPC</td><td>Combien de clics vers ton multi-lien, et leur coût</td></tr>
+      <tr><td>CTR (taux de clic)</td><td>Si ta vidéo donne envie : au-dessus de 1 %, c'est bon signe</td></tr>
+      <tr><td>ThruPlay</td><td>Les vues d'au moins 15 secondes (ou de toute la vidéo si elle est plus courte)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Nos conseils</h2>
+  <ul>
+    <li>Lance 3 ou 4 vidéos différentes dans le même ensemble, avec un petit budget. Au bout de 48 à 72 heures, coupe celles qui marchent le moins.</li>
+    <li>Ne change qu'une chose à la fois (vidéo, audience ou texte), sinon tu ne sais pas ce qui a marché.</li>
+    <li>Augmente le budget doucement, de 20 à 30 % à la fois. Une grosse hausse d'un coup élargit l'audience à des gens moins intéressés.</li>
+    <li>Les prix changent selon le jour et l'heure : les pubs sont vendues aux enchères. Ne juge pas une campagne sur une seule journée.</li>
+    <li>Les premières secondes font tout : montre ton visage ou le moment fort du son tout de suite.</li>
+  </ul>
+  <div class="box"><p>Rappel : on ne lance aucune pub payante pour toi sans ton accord écrit sur le budget.</p></div>
+</section>
+
+<section class="page" id="pub-youtube" data-t="Pub YouTube (Google Ads)" data-g="Marketing">
+  <h1>Pub YouTube (Google Ads)</h1>
+  <p class="lead">Les pubs YouTube se gèrent dans Google Ads. Bien réglées, elles font découvrir ton clip à des gens qui écoutent déjà ton style.</p>
+
+  <h2>Étape 1 · Crée et relie ton compte</h2>
+  <ol>
+    <li>Va sur <a href="https://ads.google.com">ads.google.com</a> avec ton adresse Google.</li>
+    <li>Google te propose une campagne « intelligente » guidée. Choisis plutôt <b>« Passer en mode Expert »</b> (lien en bas de page) : tu auras tous les réglages.</li>
+    <li>Renseigne la facturation : pays France, devise EUR, carte bancaire.</li>
+    <li>Note ton <b>numéro client</b> (format 123-456-7890, en haut à droite).</li>
+    <li>Dans <b>YouTube Studio</b> : Paramètres, puis Chaîne, puis Paramètres avancés. Clique sur « Associer le compte », donne un nom et colle ton numéro client.</li>
+  </ol>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · YouTube Studio · Paramètres · Chaîne · Paramètres avancés</span></div><div class="in">
+    <p class="q">Associer un compte Google Ads</p>
+    <div class="fld"><label>Nom de l'association</label><span>Pub clips</span></div>
+    <div class="fld"><label>Numéro client Google Ads</label><span>123-456-7890</span></div>
+    <div class="fld"><label>Autorisations</label><span>✔ Afficher les vues · ✔ Campagnes vidéo</span></div>
+    <div class="btnrow"><span class="b2">Terminé</span></div>
+  </div></div>
+
+  <h2>Étape 2 · Crée la campagne</h2>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Google Ads · Nouvelle campagne</span></div><div class="in cols">
+    <div><p class="q">Objectif</p>
+    <div class="opt">Ventes</div><div class="opt">Prospects</div><div class="opt">Trafic vers le site web</div>
+    <div class="opt on">Notoriété et considération</div>
+    <p class="q">Type de campagne</p><div class="opt on">Vidéo</div>
+    <p class="q">Sous-type</p>
+    <div class="opt on">Vues de vidéos <small>pour faire grimper les vues du clip</small></div>
+    <div class="opt">Couverture efficace <small>pour toucher un maximum de personnes</small></div></div>
+    <div class="side"><span class="pin">1</span> Objectif <b>Notoriété et considération</b>, type <b>Vidéo</b>.<br><br><span class="pin">2</span> Pour un clip, <b>Vues de vidéos</b> est le plus simple. Les vues payées comptent sur ton compteur YouTube.</div>
+  </div></div>
+
+  <h2>Étape 3 · Les réglages de la campagne</h2>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Paramètres de la campagne</span></div><div class="in">
+    <div class="fld"><label>Nom</label><span>Clip « Titre » · France · sortie</span></div>
+    <div class="fld"><label>Budget</label><span>Quotidien · 10,00 €</span></div>
+    <div class="fld"><label>Dates</label><span>Début : jour du clip · Fin : +10 jours</span></div>
+    <div class="fld"><label>Réseaux</label><span>✔ Vidéos YouTube · ☐ Partenaires vidéo (décoche)</span></div>
+    <div class="fld"><label>Zones</label><span>France</span></div>
+    <div class="fld"><label>Langues</label><span>Français</span></div>
+    <div class="fld"><label>Exclusions</label><span>Contenu pour enfants · contenus sensibles</span></div>
+  </div></div>
+
+  <h2>Étape 4 · Le ciblage</h2>
+  <table class="stack">
+    <thead><tr><th>Ciblage</th><th>Ce que tu mets</th></tr></thead>
+    <tbody>
+      <tr><td>Audiences</td><td>Centres d'intérêt Musique, puis ton genre (rap, pop, électro…)</td></tr>
+      <tr><td>Mots-clés</td><td>Noms d'artistes proches, ton genre, « nouveau rap français »…</td></tr>
+      <tr><td>Emplacements</td><td>Les chaînes YouTube d'artistes proches : ta pub passe avant leurs clips</td></tr>
+      <tr><td>Âge</td><td>Celui de ton public (regarde YouTube Studio, onglet Audience)</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><p>Les <b>emplacements</b> sont souvent le meilleur ciblage pour la musique : ta pub passe devant les clips d'artistes que ton public écoute déjà.</p></div>
+
+  <h2>Étape 5 · Crée l'annonce</h2>
+  <div class="shots">
+    <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Annonce vidéo</span></div><div class="in">
+      <div class="fld"><label>Vidéo YouTube</label><span>colle le lien de ton clip</span></div>
+      <div class="fld"><label>Format</label><span>Annonce InStream désactivable</span></div>
+      <div class="fld"><label>URL finale</label><span>ta chaîne ou ton multi-lien</span></div>
+      <div class="fld"><label>Appel à l'action</label><span>Écouter</span></div>
+      <div class="fld"><label>Titre</label><span>Nouveau clip dispo</span></div>
+    </div></div>
+    <div class="yt"><div class="ytv"><span class="skip">Ignorer l'annonce ›</span><span class="adl">Annonce · 0:05</span><span class="play"></span></div>
+      <div class="ytc"><span class="av"></span><div><b>Ton clip</b><small>ton nom d'artiste</small></div><span class="pbtn alt sm">Écouter</span></div></div>
+  </div>
+  <p><b>InStream désactivable</b> : ton clip passe avant une autre vidéo, la personne peut le passer après 5 secondes. Si elle regarde environ 30 secondes, ou clique, ça compte comme une vue sur ton clip.</p>
+
+  <h2>Étape 6 · Lis les résultats</h2>
+  <table class="stack">
+    <thead><tr><th>Indicateur</th><th>Ce qu'il te dit</th></tr></thead>
+    <tbody>
+      <tr><td>Vues</td><td>Les vues payées de ton clip</td></tr>
+      <tr><td>CPV moyen</td><td>Le prix moyen d'une vue</td></tr>
+      <tr><td>Taux de vue</td><td>La part des gens qui n'ont pas passé ta pub</td></tr>
+      <tr><td>Abonnés gagnés</td><td>Dans YouTube Studio, onglet Audience</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><p>Mets les 5 premières secondes au top : c'est là que les gens décident de passer ou non.</p></div>
+</section>
+
+<section class="page" id="pub-tiktok" data-t="Pub TikTok" data-g="Marketing">
+  <h1>Pub TikTok</h1>
+  <p class="lead">Deux façons de sponsoriser sur TikTok : le bouton « Promouvoir » dans l'appli (simple), ou TikTok Ads Manager (plus de réglages).</p>
+  <div class="box warn"><p>Avant tout : une vidéo qui utilise ton son officiel TikTok ne peut en général pas être sponsorisée. Pour la pub, monte la musique dans la vidéo, ou parle-nous-en (voir <a href="#tiktok">Bien utiliser TikTok</a>).</p></div>
+
+  <h2>Méthode 1 · « Promouvoir » dans l'appli</h2>
+  <div class="shots">
+    <div class="phone"><div class="ph-top">TikTok · ta vidéo</div><div class="img tall"><span>Ta vidéo</span></div>
+      <div class="menu"><span>Paramètres de pub</span><span class="hl">Promouvoir</span><span>Enregistrer la vidéo</span></div></div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Promouvoir</span></div><div class="in">
+      <p class="q">Objectif</p>
+      <div class="opt on">Plus de vues sur la vidéo</div>
+      <div class="opt">Plus de visites sur le site web <small>ton multi-lien + bouton « Écouter »</small></div>
+      <div class="opt">Plus d'abonnés</div>
+      <p class="q">Audience</p>
+      <div class="opt">Automatique</div><div class="opt on">Personnalisée <small>genre, 18-24 / 25-34, centres d'intérêt Musique</small></div>
+      <p class="q">Budget et durée</p>
+      <div class="fld"><span>10 € / jour</span><span>3 jours</span></div>
+    </div></div>
+  </div>
+  <ol>
+    <li>Ouvre ta vidéo (elle doit être publique), touche « … » puis <b>Promouvoir</b>.</li>
+    <li>Choisis ton <b>objectif</b>. Pour un lien, colle l'URL et choisis le bouton.</li>
+    <li>Choisis l'<b>audience</b> : automatique, ou personnalisée (genre, âge, centres d'intérêt).</li>
+    <li>Fixe le <b>budget</b> et la <b>durée</b>.</li>
+    <li>Paie par carte (Android) ou recharge des pièces (iPhone), puis <b>Démarrer la promotion</b>.</li>
+  </ol>
+  <p>Conseil : commence par la vidéo qui marche déjà le mieux sans pub.</p>
+
+  <h2>Méthode 2 · TikTok Ads Manager (Spark Ads)</h2>
+  <p>Les <b>Spark Ads</b> sponsorisent une vraie vidéo de ton compte. Les likes et abonnés restent sur ton profil. C'est la méthode à utiliser si MUNUXI Production lance la pub pour toi.</p>
+  <h3>1. Génère le code de ta vidéo</h3>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · TikTok · Paramètres de pub</span></div><div class="in">
+    <div class="fld"><label>Autorisation publicitaire</label><span class="tog on"></span></div>
+    <div class="fld"><label>Durée</label><span>60 jours</span></div>
+    <div class="fld"><label>Code</label><span class="code">#a1B2c3D4e5…</span></div>
+    <div class="btnrow"><span class="b2">Copier le code</span></div>
+  </div></div>
+  <ol>
+    <li>Dans Paramètres et confidentialité, active l'<b>autorisation publicitaire</b>.</li>
+    <li>Sur ta vidéo : « … », puis <b>Paramètres de pub</b>, active l'option et génère un code (60 jours conseillés).</li>
+    <li>Envoie ce code à la personne qui crée la pub (ou utilise-le toi-même).</li>
+  </ol>
+  <h3>2. Crée la campagne sur <a href="https://ads.tiktok.com">ads.tiktok.com</a></h3>
+  <table class="stack">
+    <thead><tr><th>Niveau</th><th>Ce que tu règles</th></tr></thead>
+    <tbody>
+      <tr><td>Campagne</td><td>Objectif : Vues de vidéos, Portée, Trafic (vers ton multi-lien) ou Abonnés</td></tr>
+      <tr><td>Groupe d'annonces</td><td>Placement TikTok, France, âge, centres d'intérêt Musique et ton genre, budget quotidien, dates</td></tr>
+      <tr><td>Annonce</td><td>Choisis « Utiliser une publication TikTok », colle le code, ajoute le bouton et le lien</td></tr>
+    </tbody>
+  </table>
+  <h2>Lire les résultats</h2>
+  <ul>
+    <li><b>Vues de 6 secondes</b> et <b>vues complètes</b> : ta vidéo accroche-t-elle ?</li>
+    <li><b>Nouveaux abonnés</b> et <b>visites du profil</b> : est-ce que les gens veulent la suite ?</li>
+    <li><b>Coût pour 1 000 vues</b> : compare tes vidéos entre elles et garde la moins chère.</li>
+  </ul>
+</section>
+
+<section class="page" id="pub-spotify" data-t="Pub Spotify (Marquee, Showcase)" data-g="Marketing">
+  <h1>Pub Spotify (Marquee, Showcase)</h1>
+  <p class="lead">Spotify vend de la pub directement dans l'appli, depuis l'onglet <b>Campagnes</b> de Spotify for Artists. Ces campagnes touchent des gens qui écoutent déjà ce genre de musique.</p>
+
+  <h2>Les deux formats</h2>
+  <div class="shots">
+    <div class="phone dark"><div class="ph-top">Spotify · Accueil</div>
+      <div class="mq"><small>Sponsorisé · Nouvelle sortie</small><div class="cov"></div><b>Ton titre</b><span>Ton nom d'artiste · Single</span><div class="pbtn green">Écouter</div><u>Plus tard</u></div></div>
+    <div class="phone dark"><div class="ph-top">Spotify · Accueil</div>
+      <div class="sphome"><div class="row"></div><div class="row"></div>
+      <div class="sc"><div class="cov sm"></div><div><small>Sponsorisé</small><b>Ton nouveau titre</b><span>Écouter maintenant</span></div></div>
+      <div class="row"></div><div class="row"></div></div></div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Format</th><th>À quoi ça ressemble</th><th>Pour quoi</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://artists.spotify.com/fr/marquee">Marquee</a> (à gauche)</td><td>Une fenêtre plein écran à l'ouverture de Spotify</td><td>Pousser une nouvelle sortie à des gens qui t'ont déjà écouté ou qui aiment ce style</td></tr>
+      <tr><td><a href="https://artists.spotify.com/fr/showcase">Showcase</a> (à droite)</td><td>Une bannière sur l'accueil et la page Rechercher</td><td>Ta dernière sortie ou un ancien titre, à n'importe quel moment</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mettre en place une campagne, étape par étape</h2>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Exemple · Spotify for Artists · Campagnes</span></div><div class="in cols">
+    <div>
+      <p class="q"><span class="pin">1</span> Choisis le format</p><div class="opt on">Marquee</div><div class="opt">Showcase</div>
+      <p class="q"><span class="pin">2</span> Choisis la sortie</p><div class="fld"><span>Ton titre · Single</span></div>
+      <p class="q"><span class="pin">3</span> Choisis ton audience</p>
+      <div class="opt">Engagement <small>tes auditeurs actuels</small></div>
+      <div class="opt">Réactivation <small>ceux qui t'écoutaient avant</small></div>
+      <div class="opt on">Croissance <small>de nouveaux auditeurs</small></div>
+    </div>
+    <div>
+      <p class="q"><span class="pin">4</span> Pays et budget</p><div class="fld"><span>France</span><span>budget total</span></div>
+      <p class="q"><span class="pin">5</span> Accroche et destination</p><div class="fld"><span>« Nouvelle sortie »</span><span>page du single</span></div>
+      <p class="q"><span class="pin">6</span> Dates</p><div class="fld"><span>jour de sortie</span><span>+7 jours</span></div>
+      <div class="btnrow"><span class="b2 green">Payer et lancer</span></div>
+    </div>
+  </div></div>
+  <ol>
+    <li>Ouvre <a href="https://artists.spotify.com">Spotify for Artists</a> sur ordinateur, onglet <b>Campagnes</b>.</li>
+    <li>Clique sur <b>Créer une campagne</b> et choisis <b>Marquee</b> ou <b>Showcase</b>.</li>
+    <li>Choisis la sortie à pousser. Pour Marquee, c'est forcément une sortie récente.</li>
+    <li>Choisis l'objectif d'audience : engagement, réactivation ou croissance.</li>
+    <li>Choisis les pays et le budget. Spotify t'affiche une estimation du nombre de personnes touchées.</li>
+    <li>Pour Showcase : écris l'accroche (par exemple « Nouvelle sortie » ou « En tournée ») et choisis la destination (single, EP, album ou ta playlist This Is).</li>
+    <li>Choisis les dates, paie par carte, et envoie. Spotify valide la campagne avant qu'elle démarre.</li>
+  </ol>
+  <div class="box"><p><b>Budget</b> : chaque pays demande un montant minimum, souvent autour de 100 €. Le montant exact s'affiche au moment de créer la campagne.</p></div>
+
+  <h2>Lire les résultats</h2>
+  <p>Dans l'onglet Campagnes, Spotify te montre combien de personnes ont vu la pub, combien ont cliqué, et ce qu'elles ont fait ensuite : écoutes, ajouts en playlist, abonnements. Le plus important, c'est ce dernier chiffre : des gens qui reviennent t'écouter après la campagne.</p>
+  <div class="box"><p>D'après Spotify, les personnes qui voient une de ces campagnes sont en moyenne 3,7 fois plus susceptibles d'écouter le titre. C'est une moyenne, pas une garantie.</p></div>
+
+  <h2>Les pubs audio et vidéo (Spotify Ads)</h2>
+  <p>Ce sont les pubs classiques entre deux morceaux, pour les gens qui ont l'offre gratuite. Elles se créent sur <a href="https://ads.spotify.com/fr-FR/">ads.spotify.com</a> et demandent une société. Si tu n'en as pas, MUNUXI Production peut lancer la campagne pour toi.</p>
+  <table class="stack">
+    <thead><tr><th>Format</th><th>Ce que c'est</th></tr></thead>
+    <tbody>
+      <tr><td>Audio</td><td>Un message de 30 secondes maximum, avec ton son derrière, entre deux titres</td></tr>
+      <tr><td>Vidéo</td><td>Une vidéo vue quand l'appli est ouverte à l'écran</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="multi-liens" data-t="Multi-liens et pré-sauvegarde" data-g="Outils et conseils">
+  <h1>Multi-liens et pré-sauvegarde</h1>
+  <p class="lead">Un multi-lien est une seule page qui renvoie vers ton titre sur toutes les plateformes. C'est le lien à mettre partout.</p>
+  <div class="shots"><div class="phone"><div class="ph-top">ton multi-lien</div>
+    <div class="sl"><div class="cov"></div><b>Ton titre</b><small>Ton nom d'artiste</small>
+    <div class="slb"><span style="--b:#1db954">Spotify</span><em>Écouter</em></div><div class="slb"><span style="--b:#fa243c">Apple Music</span><em>Écouter</em></div><div class="slb"><span style="--b:#a238ff">Deezer</span><em>Écouter</em></div><div class="slb"><span style="--b:#ff0000">YouTube</span><em>Regarder</em></div></div></div>
+    <div class="side big"><b>Avant la sortie</b><p>Le bouton devient « Pré-sauvegarder » : le titre arrive tout seul dans la bibliothèque du fan le jour J.</p><b>Après la sortie</b><p>Chacun choisit sa plateforme. Un seul lien à mettre partout.</p></div></div>
+  <ul>
+    <li><b>Avant la sortie</b> : le lien sert de pré-sauvegarde. Le fan clique une fois, et le titre s'ajoute à sa bibliothèque le jour J.</li>
+    <li><b>Après la sortie</b> : la même page renvoie vers Spotify, Apple Music, Deezer, YouTube…</li>
+    <li>Mets-le dans ta bio, tes stories, tes posts et tes pubs.</li>
+  </ul>
+  <p>On te crée ce lien à chaque sortie, environ un mois avant. Si tu préfères le faire toi-même, des outils comme Soundplate, Linkfire ou Feature.fm font le travail.</p>
+</section>
+
+<section class="page" id="spotify" data-t="Optimiser Spotify" data-g="Outils et conseils">
+  <h1>Optimiser Spotify</h1>
+  <p class="lead">Tout se règle dans l'onglet Profil de <a href="https://artists.spotify.com">Spotify for Artists</a>. Un profil complet donne envie de rester et de te suivre.</p>
+
+  <h2>Ta biographie : 3 styles qui marchent</h2>
+  <div class="bios">
+    <div class="phone dark"><div class="sp-head" style="--c:#3b5bdb"><b>Nora Vale</b><span>48 312 auditeurs mensuels</span></div>
+      <div class="about"><small>À propos</small><p>Née à Lyon en 2001, Nora Vale grandit entre le piano de sa mère et les mixtapes de son frère. Après deux EP autoproduits, elle signe son premier album, « Saisons », enregistré à Paris en 2026. Sa pop douce-amère parle de départs, de famille et de la ville la nuit.</p></div>
+      <div class="tag">La bio classique</div></div>
+    <div class="phone dark"><div class="sp-head" style="--c:#e8590c"><b>KAÏ</b><span>12 905 auditeurs mensuels</span></div>
+      <div class="about"><small>À propos</small><p>3 h du mat'. Un carnet, un vieux MPC, la ligne 13 qui ne passe plus. KAÏ écrit comme il parle : vite, vrai, sans filtre. Si t'es arrivé jusqu'ici, c'est que t'as déjà compris.</p></div>
+      <div class="tag">La bio créative</div></div>
+    <div class="phone dark"><div class="sp-head" style="--c:#2f9e44"><b>Lune Rouge</b><span>6 450 auditeurs mensuels</span></div>
+      <div class="about"><small>À propos</small><p class="big">« J'écris les chansons que je n'ose pas dire. »</p></div>
+      <div class="tag">La phrase choc</div></div>
+  </div>
+  <ul>
+    <li><b>Classique</b> : qui tu es, d'où tu viens, ce que tu as sorti. Clair et rassurant.</li>
+    <li><b>Créative</b> : un texte qui te ressemble, comme un couplet. Ça marque plus, mais ça doit coller à ta musique.</li>
+    <li><b>Phrase choc</b> : une seule ligne, en écho à tes textes. Parfait si tu es plutôt discret.</li>
+  </ul>
+  <p>Ajoute aussi 3 à 5 photos dans la galerie, et tes liens Instagram, TikTok et X : tes auditeurs te suivent en un clic.</p>
+
+  <h2>Le reste de ton profil</h2>
+  <div class="shots">
+    <div class="phone dark"><div class="sp-head" style="--c:#7048e8"><b>Ton nom</b><span>Artiste</span></div>
+      <div class="pick"><small>Artist Pick</small><div class="sc"><div class="cov sm"></div><div><b>Concert à Paris · 14 mars</b><span>Billets dispo</span></div></div></div>
+      <div class="list"><div><i>1</i>Ton titre le plus écouté</div><div><i>2</i>Ton nouveau single</div><div><i>3</i>Un autre titre</div></div>
+      <div class="pick"><small>Merch</small><div class="merch"><span></span><span></span><span></span></div></div></div>
+    <div class="phone dark"><div class="ph-top">Lecture</div><div class="canvas"><span>Canvas<br><small>boucle vidéo de 3 à 8 s</small></span></div>
+      <div class="np"><b>Ton titre</b><small>Ton nom d'artiste</small><div class="bar2"><i></i></div></div></div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Fonction</th><th>Ce que tu en fais</th></tr></thead>
+    <tbody>
+      <tr><td>Artist Pick</td><td>Épingle en haut de ton profil une sortie, un concert, une playlist ou ton merch.</td></tr>
+      <tr><td>Canvas</td><td>Une courte boucle vidéo verticale qui tourne derrière chaque titre pendant l'écoute.</td></tr>
+      <tr><td><a href="https://artists.spotify.com/fr/blog/spotify-clips-get-started-short-form-video-stream-on">Clips</a></td><td>Des vidéos verticales de moins de 30 secondes, liées à ton profil, un titre ou une sortie à venir.</td></tr>
+      <tr><td>Clips longs</td><td>Ton clip peut aussi être mis sur Spotify. Envoie-nous le fichier au bon format (voir <a href="#profils">Optimiser tes profils</a>).</td></tr>
+      <tr><td>Countdown</td><td>Une page de pré-sauvegarde dans Spotify pour un album, ouverte à partir d'un certain nombre d'auditeurs actifs.</td></tr>
+      <tr><td>Merch</td><td>Si ta boutique est sur Shopify, tes produits s'affichent sur ta page.</td></tr>
+      <tr><td>Concerts</td><td>Ajoute tes dates sur <a href="https://www.bandsintown.com/fr">Bandsintown</a> et <a href="https://www.songkick.com/fr">Songkick</a> : elles remontent toutes seules sur Spotify.</td></tr>
+      <tr><td>Discovery Mode</td><td>Voir la page <a href="#marketing">Marketing et playlists</a>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="tiktok" data-t="Bien utiliser TikTok" data-g="Outils et conseils">
+  <h1>Bien utiliser TikTok</h1>
+  <p class="lead">TikTok est l'endroit où la plupart des gens découvrent de nouveaux morceaux. Bien réglé, ton compte travaille pour toi.</p>
+  <h2>Passe en compte Artiste</h2>
+  <ul>
+    <li>Un badge « Artiste » sur ta bio.</li>
+    <li>Un onglet Musique avec ta discographie et jusqu'à trois titres épinglés.</li>
+    <li>Un bouton qui renvoie vers ton profil sur la page de chacun de tes sons.</li>
+    <li>La possibilité de mettre en avant les vidéos de tes fans (<a href="https://www.tiktok.com/@musicontiktok/video/7369627912737213703">tuto</a>).</li>
+  </ul>
+  <div class="box"><p>Tu fais la demande depuis ton compte TikTok. Prépare une capture d'écran de Spotify for Artists qui montre ton nom et tes titres : elle te sera demandée comme preuve.</p></div>
+  <h2>Utilise tes sons officiels</h2>
+  <p>Ton extrait officiel arrive sur TikTok en même temps que sur les autres plateformes. Utilise-le le plus possible : chaque vidéo qui l'utilise fait connaître le titre. Dis-nous à la livraison à quel moment du titre l'extrait doit commencer.</p>
+  <p>On peut aussi livrer plusieurs extraits, parfois avant la sortie pour teaser. Demande-nous si c'est possible pour ta sortie.</p>
+  <div class="box"><p><b>Astuce</b> : pour poster une vidéo avec un autre son tout en affichant ton son officiel, ajoute ton son officiel par-dessus, puis baisse son volume à 1 %.</p></div>
+  <div class="box warn"><p>TikTok n'accepte que des extraits. Si ta vidéo fait entendre plus que l'extrait livré, l'appli peut couper le son.</p></div>
+  <h2>Garde un compte classique</h2>
+  <p>Ne passe pas en compte Business : il ne donne accès qu'aux musiques libres de droits, donc pas à tes propres titres.</p>
+  <h2>Sponsoriser une vidéo avec ton titre</h2>
+  <p>Les titres officiels sont protégés, donc on ne peut pas sponsoriser une vidéo qui les utilise. Il faudrait que le titre soit dans la <a href="https://ads.tiktok.com/help/article/commercial-music-library?lang=fr">bibliothèque commerciale</a>, ce qui demande l'accord de tous les ayants droit (éditeur compris). Parle-nous-en si tu veux le faire.</p>
+  <h2>Ce qui fait marcher une vidéo</h2>
+  <ul>
+    <li>Les gens la regardent jusqu'au bout.</li>
+    <li>Ils commentent (et tu réponds), partagent, enregistrent, likent.</li>
+    <li>Tu commentes aussi les vidéos des autres qui utilisent ton son.</li>
+  </ul>
+  <div class="box warn"><p>À éviter : insultes, drogue, alcool, contenu sexuel, violence, armes, spam.</p></div>
+  <h3>Avant de poster, demande-toi</h3>
+  <ul class="check">
+    <li>Est-ce que ça accroche dès la première seconde ?</li>
+    <li>Est-ce que je m'arrêterais dessus sur mon fil ?</li>
+    <li>Est-ce que ça apporte autre chose que la musique ?</li>
+    <li>Est-ce que ça donne envie de réagir ?</li>
+  </ul>
+  <p>Pour des idées concrètes, va voir <a href="#contenus">Idées de contenus verticaux</a>.</p>
+</section>
+
+<section class="page" id="contenus" data-t="Idées de contenus verticaux" data-g="Outils et conseils">
+  <h1>Idées de contenus verticaux</h1>
+  <p class="lead">Des vidéos d'autres artistes pour t'inspirer, classées par type. Clique sur une vignette pour la voir sur TikTok.</p>
+  <h2>Raconter une histoire</h2>
+  <p>Le contexte d'un morceau, ce qu'il raconte, ce que tu as vécu.</p>
+  <div class="vids" data-v="story"></div>
+  <h2>Créer un lien avec ton public</h2>
+  <p>Pousser les gens à commenter, à te soutenir, à participer.</p>
+  <div class="vids" data-v="lien"></div>
+  <h2>Des vidéos spontanées</h2>
+  <p>Simples, sincères, rythmées, pour mettre ta musique en avant sans prise de tête.</p>
+  <div class="vids" data-v="spont"></div>
+  <h2>Jouer avec les trends</h2>
+  <p>Reprendre une tendance pour gagner en visibilité, ou la détourner.</p>
+  <div class="vids" data-v="trend"></div>
+  <h2>Décliner le playback</h2>
+  <p>Chanter ton titre en playback dans des lieux, tenues ou situations différentes.</p>
+  <div class="vids" data-v="lipsync"></div>
+  <h2>Montrer les coulisses</h2>
+  <p>La compo, l'écriture, les tournages, les shootings, la scène.</p>
+  <div class="vids" data-v="process"></div>
+</section>
+
+<section class="page" id="playlists" data-t="Créer tes playlists" data-g="Outils et conseils">
+  <h1>Créer tes playlists</h1>
+  <p class="lead">Une playlist à ton nom fait découvrir ta musique entre des titres que tes fans aiment déjà.</p>
+  <ul>
+    <li>Crée-la depuis ton compte artiste, pour qu'elle apparaisse sur ton profil.</li>
+    <li>Donne-lui un thème clair (une ambiance, un moment, ton propre top), une belle pochette et une description.</li>
+    <li>Mélange tes titres avec ceux d'artistes proches de ton univers. Sur 20 titres, mets-en 2 ou 3 à toi, pas plus.</li>
+    <li>Mets à jour régulièrement et place ta nouvelle sortie en haut.</li>
+    <li>Épingle-la avec l'Artist Pick et partage-la sur tes réseaux.</li>
+  </ul>
+  <div class="pl">
+    <img src="covers/playlist-munuxi.jpg" alt="Playlist Emotional French Pop par MUNUXI Production">
+    <div><p><b>Et chez nous :</b> chaque sortie du label est ajoutée aux playlists que possède MUNUXI Production, selon le style du titre (par exemple « Emotional French Pop – pour un moment tranquille »). Le réseau cumule environ 3 000 sauvegardes.</p></div>
+  </div>
+</section>
+
+<section class="page" id="youtube" data-t="Optimiser tes vidéos YouTube" data-g="Outils et conseils">
+  <h1>Optimiser tes vidéos YouTube</h1>
+  <p class="lead">Une vidéo bien présentée se retrouve plus facilement dans les recherches et les suggestions.</p>
+  <div class="shots"><div class="yt"><div class="ytv"><span class="play"></span></div><div class="ytc"><span class="av"></span><div><b>Ton nom - Ton titre (Clip officiel)</b><small>Ton nom ♪ · 12 k vues</small></div></div>
+    <div class="ytd"><b>Description</b><p>Écoute « Ton titre » : tonlien.fm/titre<br>Réalisation : … · Prod : …<br>Instagram · TikTok</p></div></div>
+    <div class="side big"><b>Les 3 réflexes</b><p>Un titre propre, toujours au même format. Une miniature lisible en petit. Le multi-lien en première ligne de la description.</p></div></div>
+  <table class="stack">
+    <thead><tr><th>Élément</th><th>Ce qu'on conseille</th></tr></thead>
+    <tbody>
+      <tr><td>Titre</td><td>Artiste - Titre (Clip officiel), écrit pareil partout</td></tr>
+      <tr><td>Miniature</td><td>Une image nette et lisible en petit, avec un visage si possible</td></tr>
+      <tr><td>Description</td><td>Le multi-lien en premier, puis les crédits et tes réseaux</td></tr>
+      <tr><td>Mots-clés</td><td>Ton nom, le titre, le projet, ton style</td></tr>
+      <tr><td>Fiches et écran de fin</td><td>Renvoie vers ton clip suivant et vers le bouton S'abonner</td></tr>
+      <tr><td>Shorts</td><td>Recoupe tes vidéos verticales TikTok et Reels pour YouTube Shorts</td></tr>
+      <tr><td>Chaîne officielle d'artiste</td><td>Demande-nous la fusion de ta chaîne avec la chaîne automatique « - Topic »</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="reseaux" data-t="Optimiser tes réseaux sociaux" data-g="Outils et conseils">
+  <h1>Optimiser tes réseaux sociaux</h1>
+  <p class="lead">Tes réseaux sont ta vitrine : quelqu'un qui découvre ton son doit comprendre qui tu es en trois secondes.</p>
+  <div class="shots"><div class="phone"><div class="ph-top">Instagram · ton profil</div>
+    <div class="ig"><span class="ava big">Photo</span><div class="igst"><b>48</b><small>posts</small></div><div class="igst"><b>2 410</b><small>abonnés</small></div><div class="igst"><b>310</b><small>suivis</small></div></div>
+    <div class="igbio"><b>Ton nom d'artiste</b><small>Artiste</small><p>Pop douce-amère depuis Lyon<br>Nouveau single dispo ↓</p><a>tonlien.fm/titre</a></div>
+    <div class="hls"><span>Musique</span><span>Concerts</span><span>Coulisses</span></div></div>
+    <div class="side big"><b>À retenir</b><p>Même nom et même photo partout. Une bio qui dit ce que tu fais en une ligne. Ton multi-lien juste en dessous. Des stories à la une bien rangées.</p></div></div>
+  <ul>
+    <li>Le même nom, la même photo et la même bannière partout.</li>
+    <li>Une bio courte qui dit ce que tu fais, avec ton multi-lien.</li>
+    <li>Instagram en compte Créateur pour voir tes statistiques et utiliser la musique.</li>
+    <li>Des stories à la une rangées : Musique, Concerts, Coulisses.</li>
+    <li>Un rythme régulier plutôt que beaucoup d'un coup : par exemple 3 à 4 vidéos verticales par semaine autour d'une sortie.</li>
+    <li>Réponds aux commentaires et aux messages, surtout dans la première heure après un post.</li>
+  </ul>
+</section>
+
+<section class="page" id="profils" data-t="Optimiser tes profils plateformes" data-g="Outils et conseils">
+  <h1>Optimiser tes profils plateformes</h1>
+  <p class="lead">Chaque plateforme a son espace artiste gratuit. Garde la même photo et la même bannière partout, et mets-les à jour à chaque nouvelle campagne.</p>
+  <table class="stack">
+    <thead><tr><th>Plateforme</th><th>À faire</th></tr></thead>
+    <tbody>
+      <tr><td>Spotify for Artists</td><td>Photo, bannière, et tout le reste sur la page <a href="#spotify">Optimiser Spotify</a></td></tr>
+      <tr><td>Deezer for Creators</td><td>Une phrase d'accroche, tes réseaux, une sortie mise en avant (les nouveautés passent devant pendant 30 jours), une bio</td></tr>
+      <tr><td>Apple Music for Artists</td><td>Photo de profil et pronoms (Profil, puis Aperçu, puis Profil d'artiste). Les clips peuvent être livrés, demande-nous.</td></tr>
+      <tr><td>Amazon Music for Artists</td><td>Photo, bannière, chaîne Twitch si tu en as une, un « Spotlight » audio sur tes titres, tes nouveautés mises en avant</td></tr>
+      <tr><td>SoundCloud</td><td>Une URL personnalisée et tes réseaux</td></tr>
+      <tr><td>YouTube</td><td>Sur l'accueil : ton dernier clip pour les abonnés, ton clip le plus vu pour les autres. Range tes playlists. Ajoute un filigrane (ton logo en PNG transparent), une bio, une URL à ton nom, tes liens et des mots-clés.</td></tr>
+    </tbody>
+  </table>
+  <h2>Format pour livrer un clip sur Apple Music ou Spotify</h2>
+  <p>Envoie-nous ton clip dans ce format technique. Pour le contenu, Apple a <a href="https://help.apple.com/itc/musicstyleguide/#/itc201c5c026">un guide de style</a>.</p>
+  <table class="stack">
+    <thead><tr><th>Réglage</th><th>Valeur</th></tr></thead>
+    <tbody>
+      <tr><td>Fichier</td><td>QuickTime .mov</td></tr>
+      <tr><td>Codec</td><td>Apple ProRes 422 HQ</td></tr>
+      <tr><td>Taille</td><td>1920 × 1080, pixels carrés, non entrelacé</td></tr>
+      <tr><td>Débit vidéo</td><td>environ 220 Mb/s</td></tr>
+      <tr><td>Images par seconde</td><td>24 ou 25</td></tr>
+      <tr><td>Couleurs</td><td>YUV 4:2:2, gamma entre 2,15 et 2,25</td></tr>
+      <tr><td>Début et fin</td><td>Une image noire au début et une à la fin</td></tr>
+      <tr><td>Logos</td><td>Aucun. Bandes noires acceptées si tu donnes les dimensions à rogner, en pixels.</td></tr>
+      <tr><td>Son</td><td>PCM stéréo, 48 kHz, 16 bits</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page" id="fake-streams" data-t="Attention aux faux streams" data-g="Outils et conseils">
+  <h1>Attention aux faux streams</h1>
+  <p class="lead">Acheter des écoutes peut faire supprimer ton titre, bloquer tes revenus, et mettre en danger tout le catalogue du label.</p>
+  <div class="vs">
+    <div class="ok"><b>Oui</b><ul><li>Pub officielle (Meta, TikTok, Spotify, Google)</li><li>Pitch aux playlists éditoriales</li><li>Playlists du label</li><li>Contenu régulier sur tes réseaux</li></ul></div>
+    <div class="no"><b>Jamais</b><ul><li>Acheter des streams ou des abonnés</li><li>Playlists « garanties » contre de l'argent</li><li>Bots, fermes à clics</li><li>Écouter en boucle sur plein de comptes</li></ul></div>
+  </div>
+  <ul>
+    <li>Méfie-toi de toute offre qui promet un nombre de streams ou une place « garantie » en playlist contre de l'argent.</li>
+    <li>Les plateformes détectent les écoutes artificielles et retirent les titres concernés. Elles peuvent aussi appliquer des pénalités à MUNUXI Production.</li>
+    <li>Une hausse soudaine et bizarre sur un de tes titres ? Préviens-nous tout de suite, même si tu n'y es pour rien.</li>
+  </ul>
+  <div class="box warn"><p>Si on constate des faux streams sur ton titre, on peut le retirer et retenir les revenus concernés, comme le prévoit ton contrat.</p></div>
+</section>
+
+<section class="page" id="nom" data-t="Changer de nom d'artiste" data-g="Outils et conseils">
+  <h1>Changer de nom d'artiste</h1>
+  <p class="lead">C'est possible, mais c'est long et ça casse une partie de ton historique. Réfléchis bien avant.</p>
+  <ul>
+    <li>Il faut modifier chaque sortie déjà en ligne, plateforme par plateforme. Certaines mettent plusieurs semaines.</li>
+    <li>Ton profil, tes abonnés et tes playlists peuvent ne pas suivre automatiquement.</li>
+    <li>Si tu changes de nom, préviens-nous avant ta prochaine sortie : on gère la procédure avec les plateformes.</li>
+  </ul>
+  <div class="box"><p>Choisis un nom unique : cherche-le sur Spotify, Instagram et TikTok avant de sortir ton premier titre, pour éviter que tes titres atterrissent sur le profil de quelqu'un d'autre.</p></div>
+</section>
+
+<section class="page" id="newsletter" data-t="Newsletter fans" data-g="Outils et conseils">
+  <h1>Newsletter fans</h1>
+  <p class="lead">Ta liste d'emails t'appartient : aucun algorithme ne décide qui voit tes messages.</p>
+  <div class="flow2"><div><b>Ton public</b><small>réseaux, concerts</small></div><i>→</i><div><b>Formulaire</b><small>en bio ou sur ton multi-lien</small></div><i>→</i><div><b>Ta liste d'emails</b><small>elle t'appartient</small></div><i>→</i><div class="hl"><b>1 mail par sortie</b><small>avant-première, dates</small></div></div>
+  <ul>
+    <li>Collecte les emails via ton multi-lien, un formulaire en bio ou une pré-sauvegarde.</li>
+    <li>Écris une fois par mois, ou à chaque sortie : coulisses, dates, merch, avant-premières.</li>
+    <li>Donne quelque chose en échange : un titre en avant-première, une démo, un accès prioritaire à la billetterie.</li>
+    <li>Outils gratuits pour commencer : Mailchimp, Brevo, Substack ou Laylo.</li>
+  </ul>
+  <div class="box"><p>Demande toujours l'accord des gens avant de les inscrire, et laisse-leur un lien de désinscription : c'est obligatoire (RGPD).</p></div>
+</section>
+
+<section class="page" id="photos" data-t="Tes photos sur les plateformes" data-g="Outils et conseils">
+  <h1>Tes photos sur les plateformes</h1>
+  <p class="lead">Ta photo et ta bannière, tu les changes toi-même depuis chaque espace artiste. Mets la même partout et change-les à chaque nouvelle ère.</p>
+  <h2>Où elles apparaissent</h2>
+  <div class="shots">
+    <div class="phone dark"><div class="ph-top">Spotify · ton profil</div>
+      <div class="ban"><span class="lbl">Ta bannière</span><b>Ton nom</b><small>12 450 auditeurs mensuels</small></div>
+      <div class="list"><div><i>1</i>Ton titre</div><div><i>2</i>Ton titre</div></div>
+      <div class="about"><small>À propos</small><div class="mini"><span class="ava">Photo</span><p>Ta bio…</p></div></div></div>
+    <div class="phone"><div class="ph-top">YouTube · ta chaîne</div>
+      <div class="ytban"><span class="lbl">Bannière de chaîne</span></div>
+      <div class="ytme"><span class="ava big">Photo</span><div><b>Ton nom ♪</b><small>@tonnom · 1,2 k abonnés</small></div></div>
+      <div class="tabs"><span class="on">Accueil</span><span>Vidéos</span><span>Shorts</span></div>
+      <div class="thumbs"><span></span><span></span></div></div>
+    <div class="phone"><div class="ph-top">Apple Music · artiste</div>
+      <div class="amhead"><span class="lbl">Photo d'artiste (grand format)</span><b>Ton nom</b></div>
+      <div class="list light"><div><i>★</i>Dernière sortie</div><div><i>1</i>Ton titre</div><div><i>2</i>Ton titre</div></div></div>
+  </div>
+  <h2>Où les changer</h2>
+  <table class="stack">
+    <thead><tr><th>Plateforme</th><th>Où</th><th>Format conseillé</th></tr></thead>
+    <tbody>
+      <tr><td>Spotify</td><td>Spotify for Artists, onglet Profil</td><td>Photo carrée · bannière 2660 × 1140 px</td></tr>
+      <tr><td>Apple Music</td><td>Apple Music for Artists, Profil d'artiste</td><td>Photo carrée en haute définition</td></tr>
+      <tr><td>Deezer</td><td>Deezer for Creators</td><td>Photo carrée</td></tr>
+      <tr><td>Amazon Music</td><td>Amazon Music for Artists</td><td>Photo carrée · bannière</td></tr>
+      <tr><td>YouTube</td><td>YouTube Studio, Personnalisation</td><td>Photo 800 × 800 px · bannière 2560 × 1440 px, texte au centre</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><p>Une photo nette, ton visage bien visible, sans texte ni logo. Sur la bannière Spotify, laisse de la place en bas à gauche : ton nom s'affiche par-dessus. Pas encore accès à un espace artiste ? Dis-le-nous, on te débloque.</p></div>
+</section>
+
+<section class="page" id="live" data-t="Annoncer un concert" data-g="Outils et conseils">
+  <h1>Annoncer un concert</h1>
+  <p class="lead">Une date bien annoncée se remplit plus vite. Pense à toutes les plateformes, pas seulement Instagram.</p>
+  <div class="tl2"><div><b>J-30</b><span>Date sur Bandsintown et Songkick</span></div><div><b>J-21</b><span>Annonce vidéo + billetterie en bio</span></div><div><b>J-14</b><span>Artist Pick Spotify + mail aux fans</span></div><div><b>J-7</b><span>Relance en story</span></div><div class="hl"><b>Jour J</b><span>Stories en direct</span></div><div><b>J+1</b><span>Vidéo du concert</span></div></div>
+  <ol>
+    <li>Ajoute la date sur <a href="https://www.bandsintown.com/fr">Bandsintown</a> et <a href="https://www.songkick.com/fr">Songkick</a> : elle remonte sur Spotify et d'autres plateformes.</li>
+    <li>Épingle le concert avec l'Artist Pick sur Spotify.</li>
+    <li>Annonce-le en vidéo verticale, avec le lien de billetterie en bio et en story.</li>
+    <li>Envoie un mail à ta liste de fans.</li>
+    <li>Relance à J-7 et le jour J, puis poste des images du concert après.</li>
+  </ol>
+</section>
+
+<section class="page" id="presse" data-t="Kit presse" data-g="Presse">
+  <h1>Kit presse</h1>
+  <p class="lead">Avant de contacter un média, une radio ou un blog, prépare ces éléments. Un dossier propre double tes chances d'être lu.</p>
+  <div class="kit"><span>Bio courte</span><span>Bio longue</span><span>Photos HD</span><span>Pochette</span><span>Lien d'écoute privé</span><span>Clip</span><span>Chiffres clés</span><span>Contacts</span></div>
+  <ul class="check">
+    <li>Une bio courte (5 lignes) et une bio longue</li>
+    <li>3 à 5 photos de presse en haute définition, avec les crédits du photographe</li>
+    <li>La pochette du titre</li>
+    <li>Le lien d'écoute privé (non répertorié) avant la sortie, puis le multi-lien</li>
+    <li>Le clip s'il y en a un</li>
+    <li>Tes chiffres clés : auditeurs, abonnés, dates passées</li>
+    <li>Tes contacts : email et réseaux</li>
+  </ul>
+  <h2>Écrire aux médias</h2>
+  <ul>
+    <li>Contacte les médias 3 à 4 semaines avant la sortie.</li>
+    <li>Un mail court et personnalisé : pourquoi ce média, en deux phrases sur ton titre, et le lien.</li>
+    <li>Pas de pièce jointe lourde : mets tout dans un dossier partagé.</li>
+    <li>Relance une seule fois, une semaine plus tard.</li>
+  </ul>
+</section>
+
+<section class="page" id="outils" data-t="Outils" data-g="Aide">
+  <h1>Outils</h1>
+  <p class="lead">Les outils que tu utiliseras avec nous, et à quoi ils servent.</p>
+  <table class="stack">
+    <thead><tr><th>Outil</th><th>À quoi ça sert</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://artists.spotify.com">Spotify for Artists</a></td><td>Tes stats, ta bio, ton pitch, ton Canvas</td></tr>
+      <tr><td><a href="https://artists.apple.com">Apple Music for Artists</a></td><td>Tes stats et ton profil Apple Music et Shazam</td></tr>
+      <tr><td><a href="https://creators.deezer.com">Deezer for Creators</a></td><td>Tes stats et ton profil Deezer</td></tr>
+      <tr><td><a href="https://studio.youtube.com">YouTube Studio</a></td><td>Ta chaîne, et sa fusion en chaîne officielle d'artiste</td></tr>
+            <tr><td>Discord MUNUXI Production</td><td>Échanger avec nous, récupérer tes documents</td></tr>
+    </tbody>
+  </table>
+  <h2>Conseils</h2>
+  <ul>
+    <li>Garde un seul nom d'artiste, écrit pareil partout.</li>
+    <li>Sors régulièrement : un single toutes les 6 à 8 semaines vaut mieux qu'un gros projet par an.</li>
+    <li>Ne supprime jamais un titre pour le ressortir ailleurs sans nous prévenir : tu perdrais tes streams et tes playlists.</li>
+  </ul>
+</section>
+
+<section class="page" id="discord" data-t="Discord et contact" data-g="Aide">
+  <h1>Discord et contact</h1>
+  <p class="lead">Chaque artiste a son salon privé sur le Discord MUNUXI Production. C'est là qu'on se parle au quotidien et que tu retrouves tous tes documents.</p>
+  <div class="dc"><div class="dcs"><b>MUNUXI Production</b><small>ANNONCES</small><span># annonces</span><span># wiki</span><span># sorties</span><small>ARTISTES</small><span class="on"># ton-nom</span><span># autre-artiste</span></div>
+    <div class="dcm"><div><span class="ava">H</span><p><b>Hélias</b><br>Ton relevé du T3 est dispo, je te l'ai mis ici. Le pitch pour ton prochain single part lundi</p></div><div><span class="ava">T</span><p><b>Toi</b><br>Top merci ! Je t'envoie la pochette ce soir.</p></div></div></div>
+  <table class="stack">
+    <thead><tr><th>Salon</th><th>Ce qu'on y trouve</th></tr></thead>
+    <tbody>
+      <tr><td>#annonces</td><td>Les infos du label pour tous les artistes</td></tr>
+      <tr><td>#wiki</td><td>Le lien vers ce wiki</td></tr>
+      <tr><td>#ton-nom</td><td>Ton salon privé : ton contrat, tes relevés, tes sorties, tes questions. Seuls toi et l'équipe MUNUXI Production le voyez.</td></tr>
+      <tr><td>#sorties</td><td>Le planning des sorties à venir de tout le label</td></tr>
+    </tbody>
+  </table>
+  <h2>Nous écrire</h2>
+  <ul>
+    <li>Au quotidien : ton salon privé sur Discord</li>
+    <li>Pour l'administratif (contrat, IBAN, factures) : contact@munuxiproduction.com</li>
+  </ul>
+  <div class="box"><p>On répond sous 48 heures ouvrées. Pour une urgence sur une sortie (erreur de métadonnées, titre bloqué), écris en commençant par « URGENT ».</p></div>
+</section>
+
+<section class="page" id="faq" data-t="Questions fréquentes" data-g="Aide">
+  <h1>Questions fréquentes</h1>
+  <h3>Est-ce que je reste propriétaire de ma musique ?</h3>
+  <p>Oui, en distribution. Tes masters et tes codes ISRC sont à toi. MUNUXI Production n'a que le droit de les distribuer pendant la durée du contrat.</p>
+  <h3>Je peux partir quand je veux ?</h3>
+  <p>À la fin de la période prévue au contrat, avec le préavis indiqué. On te donne alors la liste de tes codes ISRC et UPC, et on ne retire pas tes titres tant que ton nouveau distributeur n'a pas pris le relais.</p>
+  <h3>Pourquoi je n'ai rien reçu ce trimestre ?</h3>
+  <p>Ton solde est sûrement sous le seuil de 50 €. Il est reporté au trimestre suivant, rien n'est perdu.</p>
+  <h3>Je peux afficher mon propre nom de label ?</h3>
+  <p>Oui. Donne-nous le nom à la livraison, il apparaîtra sur les plateformes.</p>
+  <h3>Mon titre n'est pas encore en ligne le jour J</h3>
+  <p>Écris-nous tout de suite sur Discord avec « URGENT ». Certaines plateformes mettent quelques heures à tout afficher.</p>
+</section>
+</main>
+
+<script>
+{
+  const C=[
+    {n:'Démarrer',d:'Les bases pour bien commencer',c:'#ffd84d',l:'1',p:['ecosysteme','statut']},
+    {n:'Argent et admin',d:'Royautés, paiement, impôts, aides',c:'#9be7c4',l:'€',p:['royautes','paiement','declarations','droits','aides']},
+    {n:'Sortir un titre',d:'Calendrier, fichiers, règles',c:'#ff9f87',l:'↗',p:['livraison','multi-liens','fake-streams','nom']},
+    {n:'Promo et pub',d:'Pitch, playlists, pubs payantes, presse',c:'#c7b8ff',l:'★',p:['marketing','pub-meta','pub-youtube','pub-tiktok','pub-spotify','presse']},
+    {n:'Réseaux et plateformes',d:'Spotify, TikTok, YouTube, contenus',c:'#9fd3ff',l:'♪',p:['spotify','tiktok','contenus','playlists','youtube','reseaux','profils','photos','newsletter','live']},
+    {n:'Aide',d:'Outils, contact, questions fréquentes',c:'#e0dce8',l:'?',p:['outils','discord','faq']}
+  ];
+  const T='https://www.tiktok.com/@';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const C2=n=>'covers/'+n.replace(/\./g,'-')+'.jpg';
+  const V={
+    story:[['st.graal','7585474757970185494',1],['fritzhagermusic','7457358098399989038',1],['hholborn','7501011125899726102',0,'photo'],['bloufeet','7445347760536112392',1],['ninabattisti_','7508732652246142230',1],['wamen_off','7453197206862990614',1],['appelezmoi.z','7456110015494114582',1],['marcoferreiramarco','7454991971728313622',1],['emma.ptrs','7491912310005435671',1],['mattyeux9','7597834869355466006',1]],
+    lien:[['candiiicemp3','7508042414603439362',1],['thomashamiltonmusique','7502079375144226070',1],['hyper_tetha','7509843023384317206',1],['camilleyembe','7604886595908504864',1]],
+    spont:[['spicymiki','7456463822740671766',1],['vincent_lvv','7493605444406103318',1],['enolacox','7503200304918269206',1],['thisisluckylove','7451289499390332182',0]],
+    trend:[['anaismva','7501038366171974934',1],['luxiemusic','7511013868420812054',1],['cenzo_thn','7460943662780861718',1],['baozi.wav','',1],['livmepasalone','',1],['rutrarealmusic','',1]],
+    lipsync:[['kidapollo','',1],['wissam.said','',1],['candeur.cyclone','',1],['livmepasalone','',1,'','livmepasalone2'],['tsew_tk','',1],['iam_evaqueen','',1],['godson_3e','',1]],
+    process:[['spicymiki','7466130980009544982',1,'','spicymiki2'],['eloi.world','7479128129588432150',1],['emmacastellino','7516865231826570518',1]]
+  };
+  document.querySelectorAll('[data-v]').forEach(el=>{
+    el.innerHTML=(V[el.dataset.v]||[]).map(([u,id,cov,k,f])=>{
+      const href=id?T+u+'/'+(k||'video')+'/'+id:T+u;
+      const st=cov?' style="background-image:url('+C2(f||u)+')"':'';
+      return '<a class="vid'+(cov?'':' nocov')+'"'+st+' href="'+esc(href)+'" aria-label="Vidéo TikTok de @'+esc(u)+'"><span class="tk">♪</span><span class="pl2"></span><div class="f"><b>@'+esc(u)+'</b><span class="s">Voir sur TikTok</span></div></a>';
+    }).join('');
+  });
+  const byId=id=>document.getElementById(id);
+  const title=id=>byId(id)?.dataset.t||id;
+  const catOf={};C.forEach(c=>c.p.forEach(id=>catOf[id]=c));
+  const order=C.flatMap(c=>c.p).filter(byId);
+  const dot=c=>'<span class="dot" style="background:'+c.c+'">'+c.l+'</span>';
+
+  // wrap each content page
+  order.forEach(id=>{const s=byId(id);const w=document.createElement('div');w.className='doc';while(s.firstChild)w.appendChild(s.firstChild);s.appendChild(w)});
+
+  byId('cats').innerHTML=C.map(c=>'<div class="cat"><header>'+dot(c)+'<div><h3>'+c.n+'</h3><p>'+c.d+'</p></div></header>'+c.p.filter(byId).map(id=>'<a href="#'+id+'">'+esc(title(id))+'</a>').join('')+'</div>').join('');
+  byId('dropIn').innerHTML=C.map(c=>'<details><summary>'+dot(c)+c.n+'</summary>'+c.p.filter(byId).map(id=>'<a href="#'+id+'" data-id="'+id+'">'+esc(title(id))+'</a>').join('')+'</details>').join('');
+
+  const drop=byId('drop'),mb=byId('menuBtn');
+  const setDrop=o=>{drop.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+  mb.addEventListener('click',()=>setDrop(!drop.classList.contains('open')));
+  addEventListener('keydown',e=>{if(e.key==='Escape'){setDrop(false);res.classList.remove('open')}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.top'))setDrop(false);if(!e.target.closest('.sbox'))res.classList.remove('open')});
+
+  // search
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const idx=order.map(id=>{const k=byId(id).cloneNode(true);k.querySelectorAll('.vids').forEach(v=>v.remove());const t=k.textContent.replace(/\s+/g,' ').trim();return{id,t:title(id),raw:t,n:norm(t),nt:norm(title(id))}});
+  const q=byId('q'),res=byId('res');let sel=-1;
+  const run=()=>{
+    const words=norm(q.value).split(/\s+/).filter(w=>w.length>1);
+    if(!words.length){res.classList.remove('open');return}
+    const hits=idx.map(p=>{let s=0;for(const w of words){if(p.nt.includes(w))s+=5;const c=p.n.split(w).length-1;if(!c&&!p.nt.includes(w))return null;s+=Math.min(c,5)}return{p,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
+    sel=-1;
+    res.innerHTML=hits.length?hits.map(({p})=>{
+      const i=p.n.indexOf(words[0]),st=Math.max(0,i-50);
+      let snip=(st?'…':'')+p.raw.slice(st,st+130)+'…';
+      let h=esc(snip);words.forEach(w=>{h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});
+      return '<a href="#'+p.id+'"><b>'+esc(p.t)+'</b><span>'+h+'</span></a>';
+    }).join(''):'<p>Rien trouvé. Essaie un autre mot, ou demande-nous sur Discord.</p>';
+    res.classList.add('open');
+  };
+  q.addEventListener('input',run);
+  q.addEventListener('focus',run);
+  q.addEventListener('keydown',e=>{
+    const items=[...res.querySelectorAll('a')];if(!items.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.classList.toggle('sel',i===sel))}
+    if(e.key==='Enter'){e.preventDefault();location.hash=(items[Math.max(sel,0)].getAttribute('href'))}
+  });
+  byId('searchBtn').addEventListener('click',()=>{setDrop(false);if(location.hash&&location.hash!=='#accueil'){location.hash='accueil';setTimeout(()=>q.focus(),60)}else{q.focus()}});
+
+  const show=()=>{
+    let id=location.hash.slice(1);if(!byId(id)||!byId(id).classList.contains('page'))id='accueil';
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+    drop.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+    res.classList.remove('open');setDrop(false);
+    if(id!=='accueil'){
+      const s=byId(id),d=s.querySelector('.doc'),c=catOf[id];
+      d.querySelector('.crumb')?.remove();d.querySelector('.next')?.remove();
+      d.insertAdjacentHTML('afterbegin','<div class="crumb"><a href="#accueil">Accueil</a><span>/</span>'+(c?dot(c)+'<span>'+c.n+'</span>':'')+'</div>');
+      const i=order.indexOf(id),pv=order[i-1],nx=order[i+1];
+      d.insertAdjacentHTML('beforeend','<nav class="next" aria-label="Page précédente et suivante">'+(pv?'<a href="#'+pv+'"><small>← Précédent</small>'+esc(title(pv))+'</a>':'')+(nx?'<a class="r" href="#'+nx+'"><small>Suivant →</small>'+esc(title(nx))+'</a>':'')+'</nav>');
+      drop.querySelectorAll('details').forEach(x=>x.open=!!x.querySelector('a.on'));
+    }
+    scrollTo(0,0);
+  };
+  addEventListener('hashchange',show);
+  show();
+}
+</script>
+</body>
+</html>
