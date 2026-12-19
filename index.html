@@ -35,7 +35,8 @@ table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}th,td{tex
 .tb:hover{border-color:var(--ink)}
 .tb svg{width:18px;height:18px}
 #menuBtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:560px){.logo small,.tb .t{display:none}.tb{padding:0 13px}}
+.logo{white-space:nowrap}.tb{white-space:nowrap}
+@media(max-width:720px){.logo small,.tb .t{display:none}.tb{padding:0 13px}}
 .drop{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(20,10,40,.12);max-height:calc(100vh - 70px);overflow-y:auto}
 .drop.open{display:block}
 .drop>div{max-width:1100px;margin:0 auto;padding:16px 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:start}
