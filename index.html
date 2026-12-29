@@ -1422,5 +1422,14 @@ ul.check{list-style:none;padding:0}ul.check li{padding:6px 0 6px 32px;position:r
   show();
 }
 </script>
+<script>
+(function(){var vs=[].slice.call(document.querySelectorAll('video[autoplay]'));
+function go(){vs.forEach(function(v){v.muted=true;v.setAttribute('muted','');if(v.paused&&v.offsetParent!==null){var p=v.play();if(p&&p.catch)p.catch(function(){});}});}
+['touchstart','click','scroll','keydown'].forEach(function(e){window.addEventListener(e,go,{passive:true});});
+window.addEventListener('hashchange',function(){setTimeout(go,60);});
+document.addEventListener('visibilitychange',go);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)go();});});vs.forEach(function(v){io.observe(v);});}
+go();setTimeout(go,500);})();
+</script>
 </body>
 </html>
