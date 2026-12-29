@@ -105,11 +105,46 @@ table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}th,td{tex
 .steps span{color:var(--soft);font-size:15px}
 .foot{margin-top:48px;padding:22px;border-radius:20px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:15px}
 .foot b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+
+/* DA MUNUXI Production : accueil */
+.home h1,.home h2,.home h3,.home .word b,.home .steps b{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:.95}
+.home h2{font-size:34px}
+.hero{background:#000;color:#fff;border-radius:28px}
+.hero h1{font-size:clamp(36px,6vw,64px);max-width:13ch;position:relative;z-index:1}
+.hero>p{opacity:.8;position:relative;z-index:1}
+.deco .su,.deco .sa{position:absolute;right:clamp(-60px,2vw,40px);width:clamp(180px,26vw,300px);border:clamp(30px,4.5vw,52px) solid}
+.deco .su{top:-30px;height:58%;border-top:0;border-radius:0 0 999px 999px;border-color:#6eb2eb}
+.deco .sa{bottom:-30px;height:58%;border-bottom:0;border-radius:999px 999px 0 0;border-color:#172470}
+.deco .sx{position:absolute;right:calc(clamp(-60px,2vw,40px) + clamp(180px,26vw,300px)/2 - 16px);top:calc(50% - 22px);width:32px;height:44px;background:#0fd9fa;border-radius:50%}
+@media(max-width:640px){.deco .su,.deco .sa{right:-110px;opacity:.35}.deco .sx{display:none}}
+.chips a{background:transparent;border:1.5px solid rgba(255,255,255,.45)}
+.chips a:hover{background:#fff;color:#000}
+.sbox svg{color:#000}
+.home .word{border:2px solid #000;border-radius:22px}
+.home .word .sig{background:#000;color:#fff;transform:none}
+.home .steps a{border-color:#000;border-radius:20px}
+.home .steps a:hover{border-color:#6eb2eb}
+.home .steps a::before{background:#000;color:#fff}
+.home .steps a:nth-child(1)::before{background:#6eb2eb;color:#000}.home .steps a:nth-child(2)::before{background:#e89e36;color:#000}.home .steps a:nth-child(3)::before{background:#63a673;color:#000}.home .steps a:nth-child(4)::before{background:#0fd9fa;color:#000}
+.home .cat{background:transparent;border:2px solid #000;border-radius:22px}
+
+.home .cat header .dot{border-radius:50%;color:#000}
+.home .cat a:hover::after{color:#172470}
+.home .perks{background:#000}
+.home .pt li{background:#141414;border-left-color:#6eb2eb}
+.home .pt li:nth-child(2){background:#141414;border-color:#e89e36}
+.home .pt li:nth-child(3){border-color:#0fd9fa}.home .pt li:nth-child(4){border-color:#63a673}.home .pt li:nth-child(5){border-color:#f7d112}.home .pt li:nth-child(6){border-color:#e34a24}
+.home .pv span{background:#6eb2eb;color:#000}
+.home .pv video{border-color:#1a1a1a}
+.home .foot{background:#000;color:#fff}
+
+:root[data-theme=dark] .home .cat,:root[data-theme=dark] .home .steps a,:root[data-theme=dark] .home .word{border-color:#3a3a3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .home .cat,:root:not([data-theme=light]) .home .steps a,:root:not([data-theme=light]) .home .word{border-color:#3a3a3a}}
 </style>
 <main id="main">
 <section class="page home" id="accueil" data-t="Accueil" data-g="">
   <div class="hero">
-    <div class="deco"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="deco"><span class="su"></span><span class="sa"></span><span class="sx"></span></div>
     <h1>Bienvenue chez MUNUXI Production</h1>
     <p>Tout ce qu'il faut savoir pour sortir ta musique avec nous : la promo, les royautés, l'administratif. Cherche ta question ici ou parcours les rubriques.</p>
     <div class="sbox">
@@ -1299,12 +1334,12 @@ ul.check{list-style:none;padding:0}ul.check li{padding:6px 0 6px 32px;position:r
 <script>
 {
   const C=[
-    {n:'Démarrer',d:'Les bases pour bien commencer',c:'#ffd84d',l:'1',p:['ecosysteme','statut']},
-    {n:'Argent et admin',d:'Royautés, paiement, impôts, aides',c:'#9be7c4',l:'€',p:['royautes','paiement','declarations','droits','aides']},
-    {n:'Sortir un titre',d:'Calendrier, fichiers, règles',c:'#ff9f87',l:'↗',p:['livraison','multi-liens','fake-streams','nom']},
-    {n:'Promo et pub',d:'Pitch, playlists, pubs payantes, presse',c:'#c7b8ff',l:'★',p:['marketing','pub-meta','pub-youtube','pub-tiktok','pub-spotify','presse']},
-    {n:'Réseaux et plateformes',d:'Spotify, TikTok, YouTube, contenus',c:'#9fd3ff',l:'♪',p:['spotify','tiktok','contenus','playlists','youtube','reseaux','profils','photos','newsletter','live']},
-    {n:'Aide',d:'Outils, contact, questions fréquentes',c:'#e0dce8',l:'?',p:['outils','discord','faq']}
+    {n:'Démarrer',d:'Les bases pour bien commencer',c:'#f7d112',l:'1',p:['ecosysteme','statut']},
+    {n:'Argent et admin',d:'Royautés, paiement, impôts, aides',c:'#63a673',l:'€',p:['royautes','paiement','declarations','droits','aides']},
+    {n:'Sortir un titre',d:'Calendrier, fichiers, règles',c:'#e89e36',l:'↗',p:['livraison','multi-liens','fake-streams','nom']},
+    {n:'Promo et pub',d:'Pitch, playlists, pubs payantes, presse',c:'#6eb2eb',l:'★',p:['marketing','pub-meta','pub-youtube','pub-tiktok','pub-spotify','presse']},
+    {n:'Réseaux et plateformes',d:'Spotify, TikTok, YouTube, contenus',c:'#0fd9fa',l:'♪',p:['spotify','tiktok','contenus','playlists','youtube','reseaux','profils','photos','newsletter','live']},
+    {n:'Aide',d:'Outils, contact, questions fréquentes',c:'#e9e9e9',l:'?',p:['outils','discord','faq']}
   ];
   const T='https://www.tiktok.com/@';
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
